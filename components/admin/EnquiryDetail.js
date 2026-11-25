@@ -11,14 +11,17 @@ export default function EnquiryDetail({ id }) {
   const [row, setRow] = useState(null);
 
   useEffect(() => {
-    const refresh = () => setRow(loadEnquiries().find((item) => item.id === id) || null);
+    const refresh = async () => {
+      const list = await loadEnquiries();
+      setRow(list.find((item) => item.id === id) || null);
+    };
     refresh();
     window.addEventListener("cantt-enquiries", refresh);
     return () => window.removeEventListener("cantt-enquiries", refresh);
   }, [id]);
 
-  function remove() {
-    deleteEnquiry(id);
+  async function remove() {
+    await deleteEnquiry(id);
     router.replace("/admin/enquiries");
   }
 
@@ -42,7 +45,11 @@ export default function EnquiryDetail({ id }) {
           <h2>Message</h2>
           <p>{row.message || "No message added."}</p>
           <label>Status
-            <select value={row.status} onChange={(event) => updateEnquiry(id, { status: event.target.value })}>
+            <select value={row.status} onChange={async (event) => {
+              const status = event.target.value;
+              await updateEnquiry(id, { status });
+              setRow((current) => ({ ...current, status }));
+            }}>
               {STATUSES.map((item) => <option key={item}>{item}</option>)}
             </select>
           </label>

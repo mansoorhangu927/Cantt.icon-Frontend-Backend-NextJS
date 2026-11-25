@@ -44,7 +44,7 @@ export default function FloorPlanPage() {
             </div>
             <img
               className="floor"
-              src="/assets/floor-master.png"
+              src="/assets/floor-master.webp"
               alt={plan === "shops" ? "Floor plan for commercial shops, lower ground to second floor" : "Floor plan for corporate offices, third to sixth floor"}
               width="1160"
               height="632"

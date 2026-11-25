@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addEnquiry } from "@/lib/enquiries";
 
 const interestLabels = {
@@ -12,7 +12,12 @@ const interestLabels = {
 export default function VisitForm({ interest: controlledInterest, onInterest }) {
   const [localInterest, setLocalInterest] = useState("shop");
   const [toast, setToast] = useState("");
+  const [visitDate, setVisitDate] = useState("");
   const toastTimer = useRef(null);
+
+  useEffect(() => {
+    setVisitDate(new Date().toLocaleDateString("en-CA"));
+  }, []);
   const interest = controlledInterest ?? localInterest;
 
   function setInterest(value) {
@@ -20,25 +25,30 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
     else setLocalInterest(value);
   }
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    addEnquiry({
-      name: data.get("fullName"),
-      phone: data.get("phone"),
-      email: data.get("email"),
-      interest: interestLabels[data.get("interest")] || "Retail Shop",
-      budget: data.get("budget"),
-      date: data.get("visitDate"),
-      time: data.get("visitTime"),
-      message: data.get("message"),
-      source: "Website",
-    });
+    try {
+      await addEnquiry({
+        name: data.get("fullName"),
+        phone: data.get("phone"),
+        email: data.get("email"),
+        interest: interestLabels[data.get("interest")] || "Commercial Shop",
+        budget: data.get("budget"),
+        date: data.get("visitDate"),
+        time: data.get("visitTime"),
+        message: data.get("message"),
+        source: "Website",
+      });
+    } catch {
+      setToast("The enquiry could not be saved. Please try again.");
+      return;
+    }
     setToast("Your site visit enquiry has been received. Our team will contact you shortly.");
     window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(""), 4000);
     event.currentTarget.reset();
-    event.currentTarget.visitDate.value = "2026-11-19";
+    setVisitDate(new Date().toLocaleDateString("en-CA"));
     setInterest("shop");
   }
 
@@ -96,7 +106,7 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
             <div className="field grow">
               <label htmlFor="visitDate">Preferred Date*</label>
               <div className="select">
-                <input id="visitDate" name="visitDate" type="date" required defaultValue="2026-11-19" />
+                <input id="visitDate" name="visitDate" type="date" required value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
                 <img src="/assets/icon-calendar.svg" alt="" width="12" height="12" />
               </div>
             </div>
@@ -139,6 +149,9 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
           </a>
           <a className="social" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
             <img src="/assets/icon-instagram.svg" alt="" width="14" height="14" />Instagram
+          </a>
+          <a className="social" href="https://wa.me/923000999981" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/icon-whatsapp.svg" alt="" width="16" height="16" />WhatsApp
           </a>
         </div>
       </div>

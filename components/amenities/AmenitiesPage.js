@@ -34,7 +34,7 @@ export default function AmenitiesPage() {
         plain
         eyebrow="About the Developer"
         title={<>Designed For<br /><span>Modern Business</span></>}
-        media={<img className="hero-side" src="/assets/amenities-hero.png" alt="Cantt Icon commercial interior" />}
+        media={<img className="hero-side" src="/assets/amenities-hero.webp" alt="Cantt Icon commercial interior" />}
         stats={
           <>
             <Stat icon="/assets/amenity-power.svg" label="24/7 Power" value="Generator grid" />

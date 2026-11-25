@@ -163,7 +163,7 @@ export default function HomePage() {
             <div className="space-grid">
               <article className="space-card">
                 <div className="space-photo">
-                  <img className="cover" src="/assets/office.png" alt="Corporate office interior" />
+                  <img className="cover" src="/assets/office.webp" alt="Corporate office interior" />
                   <span className="pill">Lower ground to 2nd Floor</span>
                 </div>
                 <div className="space-body">
@@ -181,7 +181,7 @@ export default function HomePage() {
               </article>
               <article className="space-card">
                 <div className="space-photo">
-                  <img className="shop" src="/assets/shop.png" alt="Commercial shop interior" />
+                  <img className="shop" src="/assets/shop.webp" alt="Commercial shop interior" />
                   <span className="pill">3rd Floor &amp; Above</span>
                 </div>
                 <div className="space-body">
@@ -257,7 +257,7 @@ export default function HomePage() {
             </div>
             <img
               className="floor"
-              src="/assets/floorplan.png"
+              src="/assets/floorplan.webp"
               alt={plan === "shops"
                 ? "Floor plan for commercial shops, lower ground to second floor"
                 : "Floor plan for corporate offices, third to sixth floor"}

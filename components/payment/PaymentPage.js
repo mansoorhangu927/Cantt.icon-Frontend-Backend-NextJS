@@ -19,7 +19,7 @@ export default function PaymentPage() {
   return (
     <>
       <PageHero
-        image="/assets/payment-hero.png"
+        image="/assets/payment-hero.webp"
         eyebrow="Payment Plan"
         title={<>Flexible Payment <span>Options</span> for Shops &amp; Offices</>}
         media={

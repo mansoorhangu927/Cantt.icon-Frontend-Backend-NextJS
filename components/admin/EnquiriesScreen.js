@@ -16,7 +16,7 @@ export default function EnquiriesScreen() {
   const [interest, setInterest] = useState("All Interests");
 
   useEffect(() => {
-    const refresh = () => setRows(loadEnquiries());
+    const refresh = async () => setRows(await loadEnquiries());
     refresh();
     window.addEventListener("cantt-enquiries", refresh);
     return () => window.removeEventListener("cantt-enquiries", refresh);

@@ -7,10 +7,10 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import { blogFilters, posts } from "@/lib/posts";
 
 const recent = [
-  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-1.png", slug: "corporate-office-address" },
-  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-2.png", slug: "corporate-office-address" },
-  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-3.png", slug: "corporate-office-address" },
-  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-4.png", slug: "corporate-office-address" },
+  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-1.webp", slug: "corporate-office-address" },
+  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-2.webp", slug: "corporate-office-address" },
+  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-3.webp", slug: "corporate-office-address" },
+  { title: "What Makes a Corporate Office a Strong Business Address?", date: "Sept 21, 2026", read: "5 min read", image: "/assets/blog-4.webp", slug: "corporate-office-address" },
 ];
 
 export default function BlogsPage() {

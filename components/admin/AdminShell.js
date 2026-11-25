@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { loadEnquiries, STATUSES } from "@/lib/enquiries";
-
-export function isAdmin() {
-  return typeof window !== "undefined" && window.sessionStorage.getItem("cantt-admin") === "1";
-}
+import { STATUSES } from "@/lib/enquiries";
 
 export function AdminShell({ title, lede, action, children }) {
   const router = useRouter();
@@ -17,15 +13,25 @@ export function AdminShell({ title, lede, action, children }) {
   const [filter, setFilter] = useState("");
 
   useEffect(() => {
-    if (!isAdmin()) {
-      router.replace("/admin/login");
-      return;
-    }
-    const refresh = () => setRows(loadEnquiries());
-    refresh();
-    setReady(true);
+    let stop = false;
+    const refresh = async () => {
+      const response = await fetch("/api/enquiries");
+      if (response.ok && !stop) setRows(await response.json());
+    };
+    (async () => {
+      const session = await fetch("/api/admin/session");
+      if (!session.ok) {
+        router.replace("/admin/login");
+        return;
+      }
+      await refresh();
+      if (!stop) setReady(true);
+    })();
     window.addEventListener("cantt-enquiries", refresh);
-    return () => window.removeEventListener("cantt-enquiries", refresh);
+    return () => {
+      stop = true;
+      window.removeEventListener("cantt-enquiries", refresh);
+    };
   }, [router]);
 
   useEffect(() => {
@@ -37,8 +43,8 @@ export function AdminShell({ title, lede, action, children }) {
   const count = (status) => rows.filter((row) => row.status === status).length;
   const allActive = pathname === "/admin/enquiries" && !filter;
 
-  function logout() {
-    window.sessionStorage.removeItem("cantt-admin");
+  async function logout() {
+    await fetch("/api/admin/logout", { method: "POST" });
     router.replace("/admin/login");
   }
 

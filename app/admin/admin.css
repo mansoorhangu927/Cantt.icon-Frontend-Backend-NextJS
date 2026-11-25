@@ -81,6 +81,8 @@
 
 .admin-login-panel .admin-submit { width: 100%; }
 
+.admin-error { margin: 0; color: #ff383c; font-size: 14px; font-weight: 500; }
+
 .admin-app { min-height: 100vh; display: grid; grid-template-columns: 198px 1fr; background: #1b2a41; }
 
 .admin-side {

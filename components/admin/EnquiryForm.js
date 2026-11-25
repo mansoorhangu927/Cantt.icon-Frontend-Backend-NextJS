@@ -8,10 +8,10 @@ import { addEnquiry, STATUSES } from "@/lib/enquiries";
 export default function EnquiryForm() {
   const router = useRouter();
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const created = addEnquiry({
+    const created = await addEnquiry({
       name: data.get("name"),
       phone: data.get("phone"),
       email: data.get("email"),

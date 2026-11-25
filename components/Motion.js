@@ -9,6 +9,26 @@ export default function Motion() {
   const pathname = usePathname();
 
   useEffect(() => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    let sent = false;
+    const toTop = () => {
+      if (sent || window.scrollY === 0) return;
+      sent = true;
+      window.scrollTo({ top: 0, left: 0, behavior });
+    };
+    toTop();
+    window.addEventListener("scroll", toTop, { passive: true });
+    const id = window.setTimeout(() => {
+      window.removeEventListener("scroll", toTop);
+      toTop();
+    }, 400);
+    return () => {
+      window.removeEventListener("scroll", toTop);
+      window.clearTimeout(id);
+    };
+  }, []);
+
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (CSS.supports("animation-timeline: view()")) return;
 

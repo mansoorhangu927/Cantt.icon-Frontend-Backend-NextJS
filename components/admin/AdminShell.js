@@ -14,6 +14,7 @@ export function AdminShell({ title, lede, action, children }) {
   const pathname = usePathname();
   const [rows, setRows] = useState([]);
   const [ready, setReady] = useState(false);
+  const [filter, setFilter] = useState("");
 
   useEffect(() => {
     if (!isAdmin()) {
@@ -27,13 +28,11 @@ export function AdminShell({ title, lede, action, children }) {
     return () => window.removeEventListener("cantt-enquiries", refresh);
   }, [router]);
 
-  if (!ready) return null;
-
-  const [filter, setFilter] = useState("");
-
   useEffect(() => {
     setFilter(new URLSearchParams(window.location.search).get("status") || "");
   }, [pathname]);
+
+  if (!ready) return null;
 
   const count = (status) => rows.filter((row) => row.status === status).length;
   const allActive = pathname === "/admin/enquiries" && !filter;

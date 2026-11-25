@@ -27,7 +27,8 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
 
   async function onSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     try {
       await addEnquiry({
         name: data.get("fullName"),
@@ -47,7 +48,7 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
     setToast("Your site visit enquiry has been received. Our team will contact you shortly.");
     window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(""), 4000);
-    event.currentTarget.reset();
+    form.reset();
     setVisitDate(new Date().toLocaleDateString("en-CA"));
     setInterest("shop");
   }

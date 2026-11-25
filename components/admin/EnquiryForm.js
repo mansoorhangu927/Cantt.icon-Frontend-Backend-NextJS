@@ -34,7 +34,7 @@ export default function EnquiryForm() {
     >
       <form className="admin-form" onSubmit={onSubmit}>
         <div className="admin-form-grid">
-          <label>Full Name*<input name="name" required placeholder="|" /></label>
+          <label>Full Name*<input name="name" required placeholder="Full Name" /></label>
           <label>Phone Number*<input name="phone" required placeholder="03xx-xxxx-xxx" /></label>
           <label className="span-2">Email Address*<input name="email" type="email" required placeholder="name@domain.com" /></label>
           <fieldset>

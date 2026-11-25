@@ -70,7 +70,7 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
           <div className="split">
             <div className="field grow">
               <label htmlFor="fullName">Full Name*</label>
-              <input id="fullName" name="fullName" required placeholder="|" />
+              <input id="fullName" name="fullName" required placeholder="Full Name" />
             </div>
             <div className="field grow">
               <label htmlFor="phone">Phone Number*</label>

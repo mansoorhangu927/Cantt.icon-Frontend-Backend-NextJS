@@ -23,7 +23,13 @@ export default function Motion() {
       },
       { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
     );
-    nodes.forEach((node) => observer.observe(node));
+    nodes.forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+      node.classList.add("rise");
+      if (inView) node.classList.add("is-shown");
+      else observer.observe(node);
+    });
     return () => observer.disconnect();
   }, [pathname]);
 

@@ -1505,14 +1505,12 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 @supports not (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        html.js main section:not(.is-shown),
-        html.js .site-footer:not(.is-shown) {
+        .rise:not(.is-shown) {
             opacity: 0;
             transform: translateY(22px);
         }
 
-        html.js main section.is-shown,
-        html.js .site-footer.is-shown {
+        .rise.is-shown {
             opacity: 1;
             transform: none;
             transition: opacity 0.7s ease, transform 0.7s ease;

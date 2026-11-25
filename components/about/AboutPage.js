@@ -52,7 +52,7 @@ export default function AboutPage() {
         <section className="section">
           <div className="wrap project">
             <div className="project-visual about-portrait">
-              <img src="/assets/about-portrait.png" alt="Abbasin Enterprises" />
+              <img src="/assets/about-portrait.webp" alt="Abbasin Enterprises" />
             </div>
             <div className="project-copy">
               <p className="eyebrow">The Developer</p>
@@ -89,7 +89,7 @@ export default function AboutPage() {
             <p className="lede tower-copy">Uhad Tower is a landmark mixed-use development on Main Jamrud Road, combining retail, corporate offices, residential apartments, and dedicated basement parking within one structure.</p>
             <div className="delivery">
               <figure className="tower">
-                <img className="tower-photo" src="/assets/about-tower.png" alt="Uhad Tower on Main Jamrud Road" />
+                <img className="tower-photo" src="/assets/uhad-tower.webp" alt="Uhad Tower on Main Jamrud Road" />
                 <div className="tower-fade" />
                 <figcaption className="tower-caption">
                   <p><img src="/assets/check-light.svg" alt="" width="16" height="16" />100% Handed Over &amp; Occupied Since 2021</p>

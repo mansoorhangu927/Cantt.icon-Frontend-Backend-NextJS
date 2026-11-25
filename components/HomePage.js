@@ -27,7 +27,7 @@ export default function HomePage() {
   return (
     <>
       <header className="hero" id="overview">
-        <img className="hero-media" src="/assets/hero.png" alt="" />
+        <img className="hero-media" src="/assets/hero.webp" alt="" />
         <div className="hero-shade" />
         <div className="hero-fade" />
         <div className="hero-top" />
@@ -276,7 +276,7 @@ export default function HomePage() {
               <p className="lede">Prime Cantt Location. Positioned on The Mall Road, within Peshawar’s established commercial and institutional corridor.</p>
             </div>
             <figure className="tower">
-              <img className="tower-photo" src="/assets/uhad-tower.png" alt="Uhad Tower on Main Jamrud Road" />
+              <img className="tower-photo" src="/assets/uhad-tower.webp" alt="Uhad Tower on Main Jamrud Road" />
               <div className="tower-fade" />
               <figcaption className="tower-caption">
                 <p><img src="/assets/check-light.svg" alt="" width="16" height="16" /> Delievered Milestone</p>

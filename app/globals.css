@@ -1218,7 +1218,12 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     justify-content: space-between;
 }
 
-.about-portrait { min-height: 520px; }
+.about-portrait {
+    width: min(100%, 376px);
+    aspect-ratio: 1;
+    min-height: 0;
+    height: auto;
+}
 
 .about-portrait img {
     position: absolute;
@@ -1495,6 +1500,23 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
         animation: rise-in both;
         animation-timeline: view();
         animation-range: entry 0% cover 28%;
+    }
+}
+
+@supports not (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        html.js main section:not(.is-shown),
+        html.js .site-footer:not(.is-shown) {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        html.js main section.is-shown,
+        html.js .site-footer.is-shown {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
     }
 }
 

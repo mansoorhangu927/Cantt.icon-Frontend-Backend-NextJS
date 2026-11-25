@@ -1,6 +1,6 @@
 import SiteNav from "./SiteNav";
 
-export default function PageHero({ image = "/assets/hero.png", plain = false, eyebrow, title, accent, children, stats, statsWide = false, media }) {
+export default function PageHero({ image = "/assets/hero.webp", plain = false, eyebrow, title, accent, children, stats, statsWide = false, media }) {
   return (
     <header className={`hero page-hero${plain ? " is-plain" : ""}`}>
       {plain ? null : (

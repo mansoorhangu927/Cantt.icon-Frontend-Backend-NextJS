@@ -1,4 +1,5 @@
 import { Montserrat } from "next/font/google";
+import Motion from "@/components/Motion";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -17,7 +18,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={montserrat.variable}>
-      <body>{children}</body>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <Motion />
+        {children}
+      </body>
     </html>
   );
 }

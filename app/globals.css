@@ -148,7 +148,10 @@ button, input, select, textarea {
     font-weight: var(--type-btn-weight);
     line-height: var(--type-btn-line);
     cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
+
+.btn:hover { transform: translateY(-2px); }
 
 .btn:hover { background: var(--btn-primary-hover); }
 
@@ -221,6 +224,7 @@ button, input, select, textarea {
 .nav {
     position: relative;
     z-index: 40;
+    animation: rise-in 0.7s ease both;
     width: min(1320px, calc(100% - 48px));
     margin: 40px auto 0;
     display: flex;
@@ -289,6 +293,7 @@ button, input, select, textarea {
     position: relative;
     z-index: 2;
     margin: auto;
+    animation: rise-in 0.9s ease 0.12s both;
     padding: 48px 24px 24px;
     display: flex;
     flex-direction: column;
@@ -329,6 +334,7 @@ button, input, select, textarea {
 .hero-stats {
     position: relative;
     z-index: 2;
+    animation: rise-in 0.9s ease 0.28s both;
     width: min(1440px, 100%);
     margin: 0 auto;
     padding: 40px 60px 80px;
@@ -417,12 +423,13 @@ button, input, select, textarea {
     border: 1px solid var(--card-dark-border);
     border-radius: 16px;
     padding: 40px;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.35s ease;
 }
 
 .dark-card:hover {
     background: var(--card-dark-hover);
     border-color: var(--card-dark-hover-border);
+    transform: translateY(-6px);
 }
 
 .icon-tile {
@@ -915,6 +922,7 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
         background: #14202f;
         box-shadow: 0 18px 40px rgba(0, 11, 33, 0.45);
         z-index: 41;
+        animation: menu-in 0.28s ease;
     }
     .nav.is-open .nav-links a {
         padding: 14px 16px;
@@ -1478,6 +1486,58 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     .page-hero .hero-stats .stat:last-child:nth-child(3),
     .inline-stats .stat:last-child:nth-child(3) {
         grid-column: 1 / -1;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    main section,
+    .site-footer {
+        animation: rise-in both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+    }
+}
+
+.space-card,
+.compliance,
+.blog-card {
+    transition: transform 0.35s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.space-card:hover,
+.compliance:hover,
+.blog-card:hover {
+    transform: translateY(-6px);
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav,
+    .hero-copy,
+    .hero-stats,
+    main section,
+    .site-footer {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .btn:hover,
+    .dark-card:hover,
+    .space-card:hover,
+    .compliance:hover,
+    .blog-card:hover {
+        transform: none;
     }
 }
 

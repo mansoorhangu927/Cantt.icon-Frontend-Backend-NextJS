@@ -1701,9 +1701,14 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .site-footer .footer-name { font-weight: 700; }
 
-.footer-line { display: flex; align-items: center; gap: 10px; }
+.site-footer .footer-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
 
-.footer-line img { width: auto; height: auto; flex: none; }
+.site-footer .footer-line img { width: auto; height: auto; flex: none; }
 
 .footer-rule { width: min(1280px, 100%); display: block; margin: 32px auto; height: 1px; }
 

@@ -153,7 +153,7 @@ export default function HomePage() {
           </div>
         </section>
 
-       {/*   <section className="spaces" id="spaces">
+       <section className="spaces" id="spaces">
           <div className="wrap">
             <div className="block-head center">
               <p className="eyebrow">Business Prospects</p>
@@ -240,7 +240,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="floor-plan">
+        {/*   <section className="section" id="floor-plan">
           <div className="wrap">
             <div className="block-head center">
               <p className="eyebrow">Master Plan</p>

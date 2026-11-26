@@ -6,11 +6,11 @@ import { useState } from "react";
 
 const links = [
   { href: "/", label: "Overview" },
-  { href: "/about", label: "About Developer" },
-  { href: "/amenities", label: "Amenities" },
-  { href: "/floor-plan", label: "Floor Plan" },
-  { href: "/payment-plan", label: "Payment Plan" },
-  { href: "/blogs", label: "Blogs" },
+  { label: "About Developer" },
+  { label: "Amenities" },
+  { label: "Floor Plan" },
+  { label: "Payment Plan" },
+  { label: "Blogs" },
 ];
 
 export default function SiteNav() {
@@ -24,7 +24,14 @@ export default function SiteNav() {
       </Link>
       <div className="nav-links" id="navLinks">
         {links.map((link) => {
-          const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+          if (!link.href) {
+            return (
+              <a key={link.label} href="#overview" aria-disabled="true" onClick={(event) => { event.preventDefault(); setOpen(false); }}>
+                {link.label}
+              </a>
+            );
+          }
+          const active = pathname === "/";
           return (
             <Link key={link.href} className={active ? "active" : undefined} href={link.href} onClick={() => setOpen(false)}>
               {link.label}
@@ -32,11 +39,11 @@ export default function SiteNav() {
             </Link>
           );
         })}
-        <Link className="btn btn-nav btn-nav-panel" href="/visit" onClick={() => setOpen(false)}>
+        <Link className="btn btn-nav btn-nav-panel" href="/#visit" onClick={() => setOpen(false)}>
           Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
         </Link>
       </div>
-      <Link className="btn btn-nav" href="/visit" onClick={() => setOpen(false)}>
+      <Link className="btn btn-nav" href="/#visit" onClick={() => setOpen(false)}>
         Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
       </Link>
       <button className="menu-btn" type="button" aria-expanded={open} aria-controls="navLinks" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>

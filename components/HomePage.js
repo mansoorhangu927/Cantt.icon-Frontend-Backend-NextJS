@@ -48,7 +48,7 @@ export default function HomePage() {
             <a className="btn" href="#visit">
               Book a Site Visit <img src="/assets/arrow.svg" alt="" width="14" height="14" />
             </a>
-            <a className="btn btn-ghost light" href="/payment-plan">View Payment Plan</a>
+            <a className="btn btn-ghost light" href="#overview" onClick={(event) => event.preventDefault()}>View Payment Plan</a>
           </div>
         </div>
         <div className="hero-stats">
@@ -99,7 +99,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
+{/* 
         <section className="section-dark" id="why">
           <div className="wrap">
             <div className="why-head center">
@@ -134,9 +134,9 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-        </section>
+        </section> */}
 
-        <section className="section" id="location">
+        {/* <section className="section" id="location">
           <div className="wrap">
             <div className="location-head">
               <p className="eyebrow">Location</p>
@@ -320,13 +320,13 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-        </section>
+        </section> */}
 
-        <section className="section" id="visit">
+        {/* <section className="section" id="visit">
           <div className="wrap">
             <VisitForm interest={interest} onInterest={setInterest} />
           </div>
-        </section>
+        </section> */}
       </main>
       <SiteFooter />
       <div className="toast" hidden={!toast} role="status">{toast}</div>

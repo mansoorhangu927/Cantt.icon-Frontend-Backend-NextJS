@@ -4,9 +4,9 @@ const navigation = [
   { href: "/", label: "Project Overview" },
   { href: "/#location", label: "Strategic Location" },
   { href: "/#spaces", label: "Shops & Executive Suites" },
-  { href: "/amenities", label: "Building Amenities" },
-  { href: "/floor-plan", label: "Architectural Master Plan" },
-  { href: "/payment-plan", label: "42-Month Payment Plan" },
+  { href: "/#amenities", label: "Building Amenities" },
+  { href: "/#floor-plan", label: "Architectural Master Plan" },
+  { label: "42-Month Payment Plan" },
 ];
 
 export default function SiteFooter() {
@@ -19,7 +19,9 @@ export default function SiteFooter() {
         <nav className="footer-nav" aria-label="Footer">
           <h2>Navigation</h2>
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>{item.label}</Link>
+            item.href
+              ? <Link key={item.label} href={item.href}>{item.label}</Link>
+              : <a key={item.label} href="#overview" aria-disabled="true" onClick={(event) => event.preventDefault()}>{item.label}</a>
           ))}
         </nav>
         <div>

@@ -21,7 +21,7 @@ export default function SiteFooter() {
           {navigation.map((item) => (
             item.href
               ? <Link key={item.label} href={item.href}>{item.label}</Link>
-              : <a key={item.label} href="#overview" aria-disabled="true" onClick={(event) => event.preventDefault()}>{item.label}</a>
+              : <p key={item.label}>{item.label}</p>
           ))}
         </nav>
         <div>

@@ -1,21 +1,37 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
 
-const inventory = [
-  ["Unit Types", "Commercial Shops & Offices", "Ground floor luxury retail anchors with expansive glass frontage, alongside executive corporate floor plates."],
-  ["Total Inventory", "278 Premium Units", "Carefully balanced split across lower-level flagship retail showrooms and corporate suites on upper floors."],
-  ["Development Status", "Under Construction", "Deep excavation and subterranean foundation piling completed. Rapid structural framing underway on site."],
+const overview = [
+  ["overview-units.svg", "Portfolio Composition", "Unit Types", "Shops, Offices & Food Courts", "High-footfall corporate floors"],
+  ["overview-payment.svg", "Financial Milestone", "Payment Structure", "25% down payment, 42 installments, 10% on possession", "Evenly balanced cash outflows"],
+  ["overview-handover.svg", "Project Status", "Handover Roadmap", "Under construction, expected handover in 42 months", "Scheduled delivery timeline"],
 ];
 
-const steps = [
-  ["STEP 01", "Booking Amount", "Confirm your preferred suite or retail lot with a nominal down payment and secure prime unit allocation."],
-  ["STEP 02", "Installment Plan", "Structured quarterly installments spread across active construction, linked directly to verified civil stages."],
-  ["STEP 03", "Handover", "Scheduled within 42 months upon structural completion, comprehensive MEP testing, and occupancy clearances."],
-  ["STEP 04", "Final Settlement", "Complete the final residual disbursement as per mutual covenant and receive official registry documents."],
+const plans = [
+  { floor: "Lower Ground", type: "Commercial", space: "Commercial Space", price: "150,000", image: "/assets/pricing/lower-ground.jpg", alt: "Grand reception at Cantt Icon" },
+  { floor: "Ground Floor", type: "Commercial", space: "Commercial Space", price: "200,000", image: "/assets/pricing/ground.jpg", alt: "High-speed lifts at Cantt Icon" },
+  { floor: "1st Floor", type: "Commercial", space: "Commercial Space", price: "120,000", image: "/assets/pricing/first.jpg", alt: "Community hall at Cantt Icon" },
+  { floor: "2nd Floor", type: "Food Courts", space: "Commercial Space", price: "100,000", image: "/assets/pricing/first.jpg", alt: "Community hall prepared for the food court" },
+];
+
+const faqs = [
+  ["What unit types are available?", "Cantt Icon features high-visibility street-level retail showrooms, second-tier commercial spaces, and customized executive office suites across levels 03 through 08 designed for international corporates and law firms."],
+  ["How many total units are available?", "The development holds 278 premium units, split across lower-level flagship retail showrooms and corporate suites on the upper floors."],
+  ["When is the expected possession handover?", "Possession is scheduled within 42 months, after structural completion, comprehensive MEP testing, and occupancy clearances."],
+  ["Can I visit the site before booking?", "Yes. Use the form below to book a site visit at the sales office, 28 The Mall, Peshawar Cantt, before you reserve a unit."],
 ];
 
 export default function PaymentPage() {
+  const [type, setType] = useState("All Types");
+  const [floor, setFloor] = useState("All Floors");
+  const [openFaq, setOpenFaq] = useState(0);
+  const visible = plans.filter((plan) => (type === "All Types" || plan.type === type) && (floor === "All Floors" || plan.floor === floor));
+
   return (
     <>
       <PageHero
@@ -37,41 +53,114 @@ export default function PaymentPage() {
       <main>
         <section className="section">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Commercial Inventory</p>
-              <h2 className="display">The Strength Behind Cantt Icon</h2>
+            <div className="block-head overview-intro">
+              <p className="eyebrow">Payment Overview</p>
+              <h2 className="display">Simple, Clear, Predictable</h2>
+              <p className="lede">An institutional-grade investment framework engineered for effortless enterprise planning and reliable asset possession.</p>
             </div>
-            <div className="compliance-grid">
-              {inventory.map(([label, title, body]) => (
-                <article className="compliance" key={label}>
+            <div className="overview-grid">
+              {overview.map(([icon, label, title, body, note]) => (
+                <article className="overview-card" key={title}>
+                  <img src={`/assets/${icon}`} alt="" width="28" height="28" />
                   <p className="stat-label">{label}</p>
                   <h3>{title}</h3>
-                  <p className="lede">{body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="section-dark">
-          <div className="wrap">
-            <div className="block-head">
-              <p className="eyebrow gold">Payment Structure</p>
-              <h2 className="display">Simple &amp; Transparent Installments</h2>
-              <p className="lede">Milestone disbursements systematically aligned with tangible construction progress across the 42-month lifecycle.</p>
-            </div>
-            <div className="card-grid steps">
-              {steps.map(([step, title, body]) => (
-                <article className="dark-card" key={step}>
-                  <p className="kicker">{step}</p>
-                  <h3>{title}</h3>
                   <p>{body}</p>
+                  <footer>
+                    <span>{note}</span>
+                    <img src="/assets/overview-handover.svg" alt="" width="18" height="18" />
+                  </footer>
                 </article>
               ))}
             </div>
           </div>
         </section>
         <section className="section">
+          <div className="wrap">
+            <div className="pricing-head">
+              <div className="block-head">
+                <h2 className="display">Pricing Plan</h2>
+                <p className="lede">Explore our floor-wise pricing for Commercial Spaces &amp; Food Court</p>
+              </div>
+              <a className="btn" href="/assets/pricing/cantt-icon-pricing.pdf" download>
+                <img src="/assets/icon-download.svg" alt="" width="18" height="18" /> Download Pricing Pdf
+              </a>
+            </div>
+            <div className="pricing-filters">
+              <label>
+                Space Type
+                <select value={type} onChange={(event) => setType(event.target.value)}>
+                  <option>All Types</option>
+                  <option>Commercial</option>
+                  <option>Food Courts</option>
+                </select>
+              </label>
+              <label>
+                Floor
+                <select value={floor} onChange={(event) => setFloor(event.target.value)}>
+                  <option>All Floors</option>
+                  {plans.map((plan) => <option key={plan.floor}>{plan.floor}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="pricing-grid">
+              {visible.map((plan) => (
+                <article className="price-card" key={plan.floor}>
+                  <div className="price-photo">
+                    <img src={plan.image} alt={plan.alt} />
+                    <span>{plan.type}</span>
+                  </div>
+                  <h3>{plan.floor}</h3>
+                  <p>{plan.space}</p>
+                  <strong>PKR {plan.price} <small>/ Per Sq Ft</small></strong>
+                </article>
+              ))}
+            </div>
+            {visible.length === 0 ? <p className="lede">No spaces match these filters.</p> : null}
+          </div>
+        </section>
+        <section className="pricing-stats" aria-label="Payment summary">
+          <p><strong>25%</strong> <span>Down Payment</span></p>
+          <p><strong>42</strong> <span>Total Installments</span></p>
+          <p><strong>10%</strong> <span>Secure Possession</span></p>
+        </section>
+        <section className="section">
+          <div className="wrap">
+            <div className="block-head center">
+              <p className="eyebrow">Clarity &amp; Governance</p>
+              <h2 className="display">Frequently Asked Questions</h2>
+            </div>
+            <div className="faq-list">
+              {faqs.map(([question, answer], index) => {
+                const open = openFaq === index;
+                return (
+                  <article className={open ? "faq-item is-open" : "faq-item"} key={question}>
+                    <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : index)}>
+                      {question}
+                      <span aria-hidden="true">{open ? "–" : "+"}</span>
+                    </button>
+                    {open ? <p>{answer}</p> : null}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        <section className="section">
           <div className="wrap"><VisitForm /></div>
+        </section>
+        <section className="section">
+          <div className="wrap">
+            <div className="cta-band">
+              <div>
+                <p className="kicker">Secure Your Allocation</p>
+                <h2 className="display">Ready to Explore Your Commercial Opportunity?</h2>
+                <p>Speak directly with the Cantt Icon executive advisory desk or book an on-site consultation to review inventory and finalize your payment schedule.</p>
+              </div>
+              <Link className="btn" href="/visit">
+                Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />

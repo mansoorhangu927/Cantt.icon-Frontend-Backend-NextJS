@@ -99,7 +99,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-{/* 
+ 
         <section className="section-dark" id="why">
           <div className="wrap">
             <div className="why-head center">
@@ -134,9 +134,9 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-        </section> */}
+        </section> 
 
-        {/* <section className="section" id="location">
+       <section className="section" id="location">
           <div className="wrap">
             <div className="location-head">
               <p className="eyebrow">Location</p>
@@ -153,7 +153,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="spaces" id="spaces">
+       {/*   <section className="spaces" id="spaces">
           <div className="wrap">
             <div className="block-head center">
               <p className="eyebrow">Business Prospects</p>

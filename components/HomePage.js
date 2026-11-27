@@ -272,7 +272,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="approvals">
+        <section className="section approvals" id="approvals">
           <div className="wrap">
             <div className="block-head center">
               <p className="eyebrow">Regulatory Approvals</p>

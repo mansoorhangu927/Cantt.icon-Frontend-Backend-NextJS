@@ -145,11 +145,14 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
       <div className="socials">
         <p>Connect on Social Channels</p>
         <div className="social-row">
-          <a className="social" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <a className="social" href="https://www.facebook.com/cantticon" target="_blank" rel="noopener noreferrer">
             <img src="/assets/icon-facebook.svg" alt="" width="14" height="14" />Facebook
           </a>
-          <a className="social" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <a className="social" href="https://www.instagram.com/cantticon/" target="_blank" rel="noopener noreferrer">
             <img src="/assets/icon-instagram.svg" alt="" width="14" height="14" />Instagram
+          </a>
+          <a className="social" href="https://share.google/aeLiYrVCTvZh8AeRS" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/icon-google.svg" alt="" width="14" height="14" />Google
           </a>
           <a className="social" href="https://wa.me/923000999981" target="_blank" rel="noopener noreferrer">
             <img src="/assets/icon-whatsapp.svg" alt="" width="16" height="16" />WhatsApp

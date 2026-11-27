@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
@@ -9,14 +9,6 @@ import SiteMap from "@/components/location/SiteMap";
 export default function HomePage() {
   const [interest, setInterest] = useState("shop");
   const [plan, setPlan] = useState("shops");
-  const [toast, setToast] = useState("");
-  const toastTimer = useRef(null);
-
-  function showToast(message) {
-    setToast(message);
-    window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(""), 4000);
-  }
 
   function requestAvailability(value) {
     setInterest(value);
@@ -82,17 +74,10 @@ export default function HomePage() {
               <h2 className="display">A prominent commercial address in Peshawar Cantt</h2>
               <p className="lede">Cantt Icon Corporate Square is a Ground + 6 floors commercial and corporate development located at 28th, The Mall Road, Peshawar Cantt.</p>
               <p className="lede">The project brings together commercial shops and corporate offices, offering businesses a prominent address in one of Peshawar&apos;s established locations, with modern facilities and convenient access.</p>
-              <button
-                className="btn btn-ghost"
-                type="button"
-                onClick={() => {
-                  showToast("Brochure request noted. Our team will share the project brochure with you.");
-                  document.getElementById("visit")?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
+              <a className="btn btn-ghost" href="/brochure/BROCHURE.pdf" download="Cantt-Icon-Brochure.pdf">
                 <img src="/assets/icon-download.svg" alt="" width="24" height="24" />
-                Request Project Brochure
-              </button>
+                Download Project Brochure
+              </a>
             </div>
             <div className="project-visual">
               <img src="/assets/logo.png" alt="Cantt Icon at The Mall, Peshawar Cantt" />
@@ -329,7 +314,6 @@ export default function HomePage() {
         </section>
       </main>
       <SiteFooter />
-      <div className="toast" hidden={!toast} role="status">{toast}</div>
     </>
   );
 }

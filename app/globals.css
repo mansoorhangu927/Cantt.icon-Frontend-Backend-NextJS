@@ -1710,6 +1710,21 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .site-footer .footer-line img { width: auto; height: auto; flex: none; }
 
+.footer-social { display: flex; gap: 10px; margin-top: 6px; }
+
+.site-footer .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border: 1px solid rgba(246, 243, 236, 0.35);
+    border-radius: 10px;
+}
+
+.site-footer .footer-social img { width: 16px; height: 16px; }
+
 .footer-rule { width: min(1280px, 100%); display: block; margin: 32px auto; height: 1px; }
 
 .site-footer .footer-copy {

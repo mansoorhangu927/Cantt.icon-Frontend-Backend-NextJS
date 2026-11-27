@@ -36,6 +36,17 @@ export default function SiteFooter() {
           <p className="footer-line"><img src="/assets/footer-call.svg" alt="" width="18" height="18" />0300-0999981</p>
           <p className="footer-line"><img src="/assets/footer-mail.svg" alt="" width="18" height="18" />inquiries@cantticon.com</p>
           <p className="footer-line"><img src="/assets/footer-clock.svg" alt="" width="18" height="18" />Mon – Sat: 09:00 AM – 07:00 PM</p>
+          <div className="footer-social">
+            <a href="https://www.facebook.com/cantticon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <img src="/assets/icon-facebook.svg" alt="" width="16" height="16" />
+            </a>
+            <a href="https://www.instagram.com/cantticon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <img src="/assets/icon-instagram.svg" alt="" width="16" height="16" />
+            </a>
+            <a href="https://share.google/aeLiYrVCTvZh8AeRS" target="_blank" rel="noopener noreferrer" aria-label="Google">
+              <img src="/assets/icon-google.svg" alt="" width="16" height="16" />
+            </a>
+          </div>
         </div>
       </div>
       <img className="footer-rule" src="/assets/footer-divider.svg" alt="" width="1280" height="1" />

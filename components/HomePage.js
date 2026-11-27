@@ -37,7 +37,7 @@ export default function HomePage() {
           </h1>
           <p className="lede">A prime business destination in Peshawar Cantt, bringing retail and corporate spaces together</p>
           <div className="cta-row">
-            <a className="btn" href="#visit">
+            <a className="btn" href="/visit">
               Book a Site Visit <img src="/assets/arrow.svg" alt="" width="14" height="14" />
             </a>
             <a className="btn btn-ghost light" href="/payment-plan">View Payment Plan</a>

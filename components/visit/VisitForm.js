@@ -9,8 +9,15 @@ const interestLabels = {
   both: "Multiple / Both",
 };
 
-export default function VisitForm({ interest: controlledInterest, onInterest }) {
-  const [localInterest, setLocalInterest] = useState("shop");
+const pageInterests = [
+  ["office", "Corporate Office"],
+  ["shop", "Commercial Shop"],
+  ["both", "Multiple / Both"],
+];
+
+export default function VisitForm({ interest: controlledInterest, onInterest, layout }) {
+  const page = layout === "page";
+  const [localInterest, setLocalInterest] = useState(page ? "office" : "shop");
   const [toast, setToast] = useState("");
   const [visitDate, setVisitDate] = useState("");
   const toastTimer = useRef(null);
@@ -50,16 +57,31 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
     toastTimer.current = window.setTimeout(() => setToast(""), 4000);
     form.reset();
     setVisitDate(new Date().toLocaleDateString("en-CA"));
-    setInterest("shop");
+    setInterest(page ? "office" : "shop");
   }
 
   return (
-    <div className="contact-shell">
+    <div className={page ? "contact-shell visit-shell" : "contact-shell"}>
       <div className="contact-info">
+        {page ? (
+          <div className="visit-why">
+            <p className="eyebrow">Why Visit Us?</p>
+            <h2>See the Opportunity in Person</h2>
+            <p className="lede">Our sales team will guide you through the development, explain available options, and help you choose a space that fits your business or investment goals.</p>
+            <figure className="visit-photo">
+              <img src="/assets/hero.webp" alt="Cantt Icon lobby at 28 The Mall Road" />
+              <figcaption>
+                <strong>28 The Mall Road</strong>
+                <span>Peshawar Cantt</span>
+              </figcaption>
+            </figure>
+          </div>
+        ) : (
         <div className="contact-intro">
           <h2>Book Your Site Visit</h2>
           <p className="lede">Let&apos;s help you find a space that fits your vision. Connect with our team to explore the available shops, offices, and investment opportunities at Cantt Icon Corporate Square</p>
         </div>
+        )}
         <div className="facts">
           <div className="fact">
             <h3><span className="pin"><img src="/assets/icon-pin-mark.svg" alt="" width="14" height="16" /></span>Sales Office</h3>
@@ -73,9 +95,19 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
       </div>
       <form className="contact-form" onSubmit={onSubmit}>
         <div className="form-intro">
-          <p className="touch">Get in Touch</p>
-          <h2>Book Your Site Visit.</h2>
-          <p className="lede">Let&apos;s help you find a space that fits your vision. Connect with our team to explore the available shops, offices, and investment opportunities at Cantt Icon Corporate Square</p>
+          {page ? (
+            <>
+              <p className="touch">Book your site visit</p>
+              <h2>Schedule Your Site Visit</h2>
+              <p className="lede">Select your preferred schedule and our executive client manager will reserve an exclusive preview slot for you.</p>
+            </>
+          ) : (
+            <>
+              <p className="touch">Get in Touch</p>
+              <h2>Book Your Site Visit.</h2>
+              <p className="lede">Let&apos;s help you find a space that fits your vision. Connect with our team to explore the available shops, offices, and investment opportunities at Cantt Icon Corporate Square</p>
+            </>
+          )}
         </div>
         <div className="fields">
           <div className="split">
@@ -93,15 +125,28 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
             <input id="email" name="email" type="email" required placeholder="name@domain.com" />
           </div>
           <div className="field">
-            <label htmlFor="interest">Interested in*</label>
-            <div className="select">
-              <select id="interest" name="interest" required value={interest} onChange={(event) => setInterest(event.target.value)}>
-                <option value="shop">Retail Shop</option>
-                <option value="office">Corporate Office</option>
-                <option value="both">Multiple / Both</option>
-              </select>
-              <img src="/assets/icon-chevron.svg" alt="" width="14" height="14" />
-            </div>
+            <label htmlFor={page ? undefined : "interest"}>Interested in*</label>
+            {page ? (
+              <>
+                <input type="hidden" name="interest" value={interest} />
+                <div className="choices" role="group" aria-label="Interested in">
+                  {pageInterests.map(([value, label]) => (
+                    <button key={value} className={interest === value ? "choice is-selected" : "choice"} type="button" onClick={() => setInterest(value)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="select">
+                <select id="interest" name="interest" required value={interest} onChange={(event) => setInterest(event.target.value)}>
+                  <option value="shop">Retail Shop</option>
+                  <option value="office">Corporate Office</option>
+                  <option value="both">Multiple / Both</option>
+                </select>
+                <img src="/assets/icon-chevron.svg" alt="" width="14" height="14" />
+              </div>
+            )}
           </div>
           <div className="split">
             <div className="field grow">
@@ -137,12 +182,12 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
           </div>
           <div className="field">
             <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us about your requirements.." />
+            <textarea id="message" name="message" placeholder={page ? "Tell us if you require floor blueprints, specific square footage, or multiple visitor parking spaces..." : "Tell us about your requirements.."} />
           </div>
         </div>
-        <button className="btn" type="submit">Submit Enquiry</button>
+        <button className="btn" type="submit">{page ? "Confirm Site Visit Request" : "Submit Enquiry"}</button>
       </form>
-      <div className="socials">
+      {page ? null : <div className="socials">
         <p>Connect on Social Channels</p>
         <div className="social-row">
           <a className="social social-facebook" href="https://www.facebook.com/cantticon" target="_blank" rel="noopener noreferrer">
@@ -164,7 +209,7 @@ export default function VisitForm({ interest: controlledInterest, onInterest }) 
             WhatsApp
           </a>
         </div>
-      </div>
+      </div>}
       <div className="toast" hidden={!toast} role="status">{toast}</div>
     </div>
   );

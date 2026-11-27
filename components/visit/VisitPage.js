@@ -30,7 +30,7 @@ export default function VisitPage() {
                 <span><span className="stat-label">Location</span><br />The Mall Road</span>
               </div>
             </div>
-            <VisitForm />
+            <VisitForm layout="page" />
           </div>
         </section>
       </main>

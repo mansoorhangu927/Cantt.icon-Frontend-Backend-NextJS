@@ -39,11 +39,11 @@ export default function SiteNav() {
             </Link>
           );
         })}
-        <Link className="btn btn-nav btn-nav-panel" href="/#visit" onClick={() => setOpen(false)}>
+        <Link className="btn btn-nav btn-nav-panel" href="/visit" onClick={() => setOpen(false)}>
           Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
         </Link>
       </div>
-      <Link className="btn btn-nav" href="/#visit" onClick={() => setOpen(false)}>
+      <Link className="btn btn-nav" href="/visit" onClick={() => setOpen(false)}>
         Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
       </Link>
       <button className="menu-btn" type="button" aria-expanded={open} aria-controls="navLinks" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>

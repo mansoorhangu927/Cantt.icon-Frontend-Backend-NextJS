@@ -4,7 +4,7 @@ import { useState } from "react";
 import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
-import SiteMap from "@/components/location/SiteMap";
+import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
 
 export default function HomePage() {
   const [interest, setInterest] = useState("shop");
@@ -128,7 +128,7 @@ export default function HomePage() {
               <h2 className="display">At the City&apos;s Commercial Centre</h2>
               <div className="location-row">
                 <p className="lede">Located on The Mall Road, Cantt Icon Corporate Square offers a prominent business address with convenient access to Peshawar&apos;s key commercial and institutional districts</p>
-                <a className="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=28+The+Mall+Peshawar+Cantt" target="_blank" rel="noopener noreferrer">
+                <a className="btn btn-ghost" href={MAP_URL} target="_blank" rel="noopener noreferrer">
                   View Location on Google Maps
                   <img src="/assets/icon-external.svg" alt="" width="16" height="16" />
                 </a>

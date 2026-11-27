@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SiteFooter from "@/components/layout/SiteFooter";
-import SiteMap from "@/components/location/SiteMap";
+import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
 
 const cards = [
   ["Circulation", "High Speed Elevators", "Fast, convenient vertical movement across the development with synchronized destination dispatch logic.", "/assets/amenity-1.svg"],
@@ -75,7 +75,7 @@ export default function AmenitiesPage() {
                 <h2 className="display">At the City&apos;s Commercial Centre</h2>
                 <p className="lede">Located on The Mall Road, Cantt Icon Corporate  Square offers a prominent business address with  convenient access to Peshawar&apos;s key commercial and institutional districts</p>
               </div>
-              <a className="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=28+The+Mall+Peshawar+Cantt" target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-ghost" href={MAP_URL} target="_blank" rel="noopener noreferrer">
                 View Location on Google Maps <img src="/assets/icon-external.svg" alt="" width="14" height="14" />
               </a>
             </div>

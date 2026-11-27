@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MAP_URL } from "@/components/location/SiteMap";
 
 const navigation = [
   { href: "/", label: "Project Overview" },
@@ -32,6 +33,9 @@ export default function SiteFooter() {
         </div>
         <div>
           <h2>Inquiries &amp; Visits</h2>
+          <a className="footer-line" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+            <img src="/assets/footer-pin.svg" alt="" width="14" height="14" />Cantt Icon Corporate Square, Peshawar
+          </a>
           <p>Main Commercial Boulevard, Cantonment District, Peshawar, Pakistan</p>
           <p className="footer-line"><img src="/assets/footer-call.svg" alt="" width="18" height="18" />0300-0999981</p>
           <p className="footer-line"><img src="/assets/footer-mail.svg" alt="" width="18" height="18" />inquiries@cantticon.com</p>
@@ -42,9 +46,6 @@ export default function SiteFooter() {
             </a>
             <a href="https://www.instagram.com/cantticon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <img src="/assets/icon-instagram.svg" alt="" width="16" height="16" />
-            </a>
-            <a href="https://share.google/aeLiYrVCTvZh8AeRS" target="_blank" rel="noopener noreferrer" aria-label="Google">
-              <img src="/assets/icon-google.svg" alt="" width="16" height="16" />
             </a>
           </div>
         </div>

@@ -81,7 +81,7 @@ export default function PaymentPage() {
                 <h2 className="display">Pricing Plan</h2>
                 <p className="lede">Explore our floor-wise pricing for Commercial Spaces &amp; Food Court</p>
               </div>
-              <a className="btn" href="/assets/pricing/cantt-icon-pricing.pdf" download>
+              <a className="btn" href="/brochure/Cantt%20Icon%20Price%20List%20final.pdf" download="Cantt Icon Price List final.pdf">
                 <img src="/assets/icon-download.svg" alt="" width="18" height="18" /> Download Pricing Pdf
               </a>
             </div>

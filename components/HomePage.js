@@ -40,7 +40,7 @@ export default function HomePage() {
             <a className="btn" href="#visit">
               Book a Site Visit <img src="/assets/arrow.svg" alt="" width="14" height="14" />
             </a>
-            <a className="btn btn-ghost light" href="#overview" onClick={(event) => event.preventDefault()}>View Payment Plan</a>
+            <a className="btn btn-ghost light" href="/payment-plan">View Payment Plan</a>
           </div>
         </div>
         <div className="hero-stats">

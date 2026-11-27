@@ -7,7 +7,7 @@ const navigation = [
   { href: "/#spaces", label: "Shops & Executive Suites" },
   { href: "/#amenities", label: "Building Amenities" },
   { href: "/#floor-plan", label: "Architectural Master Plan" },
-  { label: "42-Month Payment Plan" },
+  { href: "/payment-plan", label: "42-Month Payment Plan" },
 ];
 
 export default function SiteFooter() {

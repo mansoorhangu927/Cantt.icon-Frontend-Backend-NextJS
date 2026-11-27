@@ -148,31 +148,31 @@ export default function HomePage() {
             <div className="space-grid">
               <article className="space-card">
                 <div className="space-photo">
-                  <img className="cover" src="/assets/office.webp" alt="Corporate office interior" />
+                  <img className="cover" src="/assets/pricing/ground.jpg" alt="Cantt Icon high-speed lifts" />
                   <span className="pill">Lower ground to 2nd Floor</span>
                 </div>
                 <div className="space-body">
                   <div>
                     <h3>Corporate Offices</h3>
-                    <p className="intro">Professional workspaces for businesses, consultants, corporate tenants, and service firms.</p>
+                    <p className="intro">Spaces thoughtfully planned to meet diverse business and professional requirements</p>
                   </div>
                   <ul className="checks">
-                    <li><img src="/assets/check-a.svg" alt="" width="15" height="15" />Quiet executive ambiance with sound-attenuated partitions</li>
+                    <li><img src="/assets/check-a.svg" alt="" width="15" height="15" />Refined office spaces with sound-reducing partitions for greater privacy and focus</li>
                     <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />High-speed capsule elevators and private access for corporate offices</li>
-                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />Flexible floor plates suited for single suites / multi-suite firms</li>
+                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />Flexible floor plans to accommodate single or multiple office suites</li>
                   </ul>
                   <button className="btn" type="button" onClick={() => requestAvailability("office")}>Request Availability</button>
                 </div>
               </article>
               <article className="space-card">
                 <div className="space-photo">
-                  <img className="shop" src="/assets/shop.webp" alt="Commercial shop interior" />
+                  <img className="cover" src="/assets/pricing/lower-ground.jpg" alt="Cantt Icon grand reception" />
                   <span className="pill">3rd Floor &amp; Above</span>
                 </div>
                 <div className="space-body">
                   <div>
                     <h3>Commercial Shops</h3>
-                    <p className="intro">Commercial spaces designed for visibility, footfall, and premium retail presentation along The Mall Road.</p>
+                    <p className="intro">Retail spaces designed to support a wide range of commercial activities and business ventures</p>
                   </div>
                   <ul className="checks">
                     <li><img src="/assets/check-a.svg" alt="" width="15" height="15" />Offers expansive, uninterrupted glass frontage to maximize storefront visibility</li>
@@ -255,13 +255,14 @@ export default function HomePage() {
         <section className="section" id="developer">
           <div className="wrap developer">
             <div className="developer-copy">
-              <p className="eyebrow">The Developer</p>
-              <h2 className="display">A Legacy built on Trust &amp; Delivery</h2>
-              <p className="lede">Abbasin Enterprises is a diversified business group with interests in automotive and real estate. Rooted in Khyber Pakhtunkhwa and led by the Abbasin family, the group has grown from its automotive heritage into a multi-sector enterprise and a trusted name in Pakistan’s business landscape.</p>
-              <p className="lede">Prime Cantt Location. Positioned on The Mall Road, within Peshawar’s established commercial and institutional corridor.</p>
+              <p className="eyebrow">Developed By</p>
+              <h2 className="display">Abbasin Builders &amp; Developers</h2>
+              <p className="subhead">A Legacy of Excellence. A Future of Diversified Growth.</p>
+              <p className="lede">Abbasin Builders and Developers, the company behind Cantt Icon Corporate Square, is a well-established name in Khyber Pakhtunkhwa’s real estate and construction sector. Rooted in the region, Abbasin Builders and Developers has built its reputation on integrity, quality, customer focus, and a commitment to creating long-term value</p>
+              <p className="lede">Its successful delivery of Uhad Tower reflects the company’s commitment to quality development and execution. Located on Main Jamrud Road, Uhad Tower is a mixed-use development featuring commercial shops, corporate offices, residential apartments, and parking facilities</p>
             </div>
             <figure className="tower">
-              <img className="tower-photo" src="/assets/uhad-tower.webp" alt="Uhad Tower on Main Jamrud Road" />
+              <img className="tower-photo" src="/assets/uhad-tower-full.jpg" alt="Uhad Tower on Main Jamrud Road" />
               <div className="tower-fade" />
               <figcaption className="tower-caption">
                 <p><img src="/assets/check-light.svg" alt="" width="16" height="16" /> Delievered Milestone</p>

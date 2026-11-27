@@ -152,7 +152,7 @@ export default function HomePage() {
             <SiteMap />
           </div>
         </section>
- {/*
+
         <section className="spaces" id="spaces">
           <div className="wrap">
             <div className="block-head center">
@@ -320,7 +320,7 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-        </section> */}
+        </section> 
 
         <section className="section" id="visit">
           <div className="wrap">

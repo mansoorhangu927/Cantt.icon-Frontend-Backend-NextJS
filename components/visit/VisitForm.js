@@ -15,9 +15,17 @@ const pageInterests = [
   ["both", "Multiple / Both"],
 ];
 
-export default function VisitForm({ interest: controlledInterest, onInterest, layout }) {
+const choiceIcons = {
+  office: "/assets/icon-office.svg",
+  shop: "/assets/icon-shop.svg",
+  both: "/assets/icon-both.svg",
+};
+
+export default function VisitForm({ interest: controlledInterest, onInterest, layout, variant }) {
   const page = layout === "page";
-  const [localInterest, setLocalInterest] = useState(page ? "office" : "shop");
+  const floor = variant === "floor";
+  const choices = page || floor;
+  const [localInterest, setLocalInterest] = useState(page || floor ? "office" : "shop");
   const [toast, setToast] = useState("");
   const [visitDate, setVisitDate] = useState("");
   const toastTimer = useRef(null);
@@ -57,7 +65,7 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
     toastTimer.current = window.setTimeout(() => setToast(""), 4000);
     form.reset();
     setVisitDate(new Date().toLocaleDateString("en-CA"));
-    setInterest(page ? "office" : "shop");
+    setInterest(page || floor ? "office" : "shop");
   }
 
   return (
@@ -78,17 +86,19 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
           </div>
         ) : (
         <div className="contact-intro">
-          <h2>Book Your Site Visit</h2>
-          <p className="lede">Let&apos;s help you find a space that fits your vision. Connect with our team to explore the available shops, offices, and investment opportunities at Cantt Icon Corporate Square</p>
+          <h2>{floor ? "Request Floor Plans & Pricing" : "Book Your Site Visit"}</h2>
+          <p className="lede">{floor
+            ? "Speak directly with the Cantt Icon commercial sales desk for the latest floor-wise availability, tailored unit sizes, downloadable blueprint packs, and official installment structures."
+            : "Let\u2019s help you find a space that fits your vision. Connect with our team to explore the available shops, offices, and investment opportunities at Cantt Icon Corporate Square"}</p>
         </div>
         )}
         <div className="facts">
           <div className="fact">
-            <h3><span className="pin"><img src="/assets/icon-pin-mark.svg" alt="" width="14" height="16" /></span>Sales Office</h3>
+            <h3><span className="pin"><img src="/assets/icon-pin-mark.svg" alt="" width="14" height="16" /></span>{floor ? "Project Location" : "Sales Office"}</h3>
             <p>Cantt Icon Site Office, 28 The Mall, Peshawar Cantt</p>
           </div>
           <div className="fact">
-            <h3><span className="pin"><img src="/assets/icon-phone.svg" alt="" width="16" height="16" /></span>Phone Support</h3>
+            <h3><span className="pin"><img src="/assets/icon-phone.svg" alt="" width="16" height="16" /></span>{floor ? "Direct Sales Line" : "Phone Support"}</h3>
             <p>0300-0999981 · 0300-0999981-81</p>
           </div>
         </div>
@@ -100,6 +110,11 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
               <p className="touch">Book your site visit</p>
               <h2>Schedule Your Site Visit</h2>
               <p className="lede">Select your preferred schedule and our executive client manager will reserve an exclusive preview slot for you.</p>
+            </>
+          ) : floor ? (
+            <>
+              <h2>Request Floor Plans &amp; Pricing</h2>
+              <p className="lede">Speak directly with the Cantt Icon commercial sales desk for the latest floor-wise availability, tailored unit sizes, downloadable blueprint packs, and official installment structures.</p>
             </>
           ) : (
             <>
@@ -125,13 +140,14 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
             <input id="email" name="email" type="email" required placeholder="name@domain.com" />
           </div>
           <div className="field">
-            <label htmlFor={page ? undefined : "interest"}>Interested in*</label>
-            {page ? (
+            <label htmlFor={choices ? undefined : "interest"}>Interested in*</label>
+            {choices ? (
               <>
                 <input type="hidden" name="interest" value={interest} />
                 <div className="choices" role="group" aria-label="Interested in">
                   {pageInterests.map(([value, label]) => (
                     <button key={value} className={interest === value ? "choice is-selected" : "choice"} type="button" onClick={() => setInterest(value)}>
+                      {floor ? <img src={choiceIcons[value]} alt="" width="14" height="14" /> : null}
                       {label}
                     </button>
                   ))}
@@ -182,12 +198,17 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
           </div>
           <div className="field">
             <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" placeholder={page ? "Tell us if you require floor blueprints, specific square footage, or multiple visitor parking spaces..." : "Tell us about your requirements.."} />
+            <textarea id="message" name="message" placeholder={page || floor ? "Tell us if you require floor blueprints, specific square footage, or multiple visitor parking spaces..." : "Tell us about your requirements.."} />
           </div>
         </div>
         <button className="btn" type="submit">{page ? "Confirm Site Visit Request" : "Submit Enquiry"}</button>
       </form>
-      {page ? null : <div className="socials">
+      {floor ? (
+        <div className="socials">
+          <p>Official Representation</p>
+          <p className="rep-name">Abbasin Builders &amp; Developers Corporate Desk</p>
+        </div>
+      ) : page ? null : <div className="socials">
         <p>Connect on Social Channels</p>
         <div className="social-row">
           <a className="social social-facebook" href="https://www.facebook.com/cantticon" target="_blank" rel="noopener noreferrer">

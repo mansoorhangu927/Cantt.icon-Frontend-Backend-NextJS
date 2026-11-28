@@ -69,29 +69,34 @@ export default function AmenitiesPage() {
         <section className="section" id="location">
           <div className="wrap">
             <div className="location-head">
-              <div>
-                <p className="eyebrow">Location</p>
-                <h2 className="display">At the City&apos;s Commercial Centre</h2>
-                <p className="lede">Located on The Mall Road, Cantt Icon Corporate  Square offers a prominent business address with  convenient access to Peshawar&apos;s key commercial and institutional districts</p>
+              <p className="eyebrow">Location</p>
+              <h2 className="display">At the City&apos;s Commercial Centre</h2>
+              <div className="location-row">
+                <p className="lede">Located on The Mall Road, Cantt Icon Corporate Square offers a prominent business address with convenient access to Peshawar&apos;s key commercial and institutional districts</p>
+                <a className="btn btn-ghost" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+                  View Location on Google Maps <img src="/assets/icon-external.svg" alt="" width="14" height="14" />
+                </a>
               </div>
-              <a className="btn btn-ghost" href={MAP_URL} target="_blank" rel="noopener noreferrer">
-                View Location on Google Maps <img src="/assets/icon-external.svg" alt="" width="14" height="14" />
-              </a>
             </div>
             <SiteMap />
           </div>
         </section>
         <section className="section">
           <div className="wrap">
-            <div className="cta-band">
+            <div className="cta-band cta-center">
               <div>
-                <p className="kicker">Institutional Stewardship</p>
-                <h2 className="display">Experience the <span>Abbasin</span> Standard</h2>
-                <p>Book a site visit to explore Cantt Icon – Corporate Square and learn more about available shops, offices, and investment opportunities.</p>
+                <p className="kicker"><img src="/assets/dot.svg" alt="" width="10" height="10" /> Invest with Certainty</p>
+                <h2 className="display">Ready to Explore Your Commercial Opportunity?</h2>
+                <p>Schedule an on-site walkthrough with our sales team to review floor layouts and reserve your preferred space.</p>
               </div>
-              <Link className="btn" href="/visit">
-                Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
-              </Link>
+              <div className="cta-actions">
+                <Link className="btn" href="/visit">
+                  Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
+                </Link>
+                <a className="btn btn-line" href="tel:03000999981">
+                  <img src="/assets/footer-call.svg" alt="" width="16" height="16" /> Call: 0300-0999981
+                </a>
+              </div>
             </div>
           </div>
         </section>

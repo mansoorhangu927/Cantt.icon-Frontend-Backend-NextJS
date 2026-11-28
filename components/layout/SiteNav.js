@@ -8,7 +8,7 @@ const links = [
   { href: "/", label: "Overview" },
   { href: "/about", label: "About Developer" },
   { href: "/amenities", label: "Amenities" },
-  { label: "Floor Plan" },
+  { href: "/floor-plan", label: "Floor Plan" },
   { href: "/payment-plan", label: "Payment Plan" },
   { label: "Blogs" },
 ];

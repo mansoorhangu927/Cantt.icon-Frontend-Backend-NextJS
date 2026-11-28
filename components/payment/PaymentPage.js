@@ -150,20 +150,15 @@ export default function PaymentPage() {
         </section>
         <section className="section">
           <div className="wrap">
-            <div className="cta-band cta-center">
-              <div>
-                <p className="kicker"><img src="/assets/dot.svg" alt="" width="10" height="10" /> Invest with Certainty</p>
+            <div className="cta-band">
+              <div className="cta-copy">
+                <p className="kicker">Secure Your Allocation</p>
                 <h2 className="display">Ready to Explore Your Commercial Opportunity?</h2>
-                <p>Schedule an on-site walkthrough with our sales team to review floor layouts and reserve your preferred space.</p>
+                <p>Speak directly with the Cantt Icon executive advisory desk or book an on-site consultation to review inventory and finalize your payment schedule.</p>
               </div>
-              <div className="cta-actions">
-                <Link className="btn" href="/visit">
-                  Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
-                </Link>
-                <a className="btn btn-line" href="tel:03000999981">
-                  <img src="/assets/footer-call.svg" alt="" width="16" height="16" /> Call: 0300-0999981
-                </a>
-              </div>
+              <Link className="btn" href="/visit">
+                Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
+              </Link>
             </div>
           </div>
         </section>

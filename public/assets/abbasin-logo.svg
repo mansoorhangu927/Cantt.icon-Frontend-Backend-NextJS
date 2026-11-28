@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" fill="none">
+  <g stroke="#A4713D" stroke-width="7" stroke-linejoin="round">
+    <path d="M140 18 L248 198 H32 Z"/>
+    <path d="M140 58 L214 184 H66 Z"/>
+    <path d="M140 98 L180 168 H100 Z"/>
+  </g>
+  <text x="140" y="246" text-anchor="middle" fill="#A4713D" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="3">ABBASIN</text>
+  <text x="140" y="272" text-anchor="middle" fill="#A4713D" font-family="Montserrat, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6">BUILDERS AND DEVELOPERS</text>
+</svg>

@@ -1,21 +1,22 @@
+import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
 
 const strengths = [
-  ["01 / Foundation", "Established Heritage", "More than three decades of operating experience since the first Toyota dealership in 1991.", "3+ Decades"],
-  ["02 / Robustness", "Diversified Stability", "Operations across automotive and real estate support long-term resilience.", "Cross-sector Balance"],
-  ["03 / Governance", "Regional Expertise", "Deep relationships and market knowledge across Khyber Pakhtunkhwa.", "Cantt by Law Compliant"],
-  ["04 / Ownership", "Family Leadership", "Long-term, values-led decision-making under the Abbasin family.", "Direct Principal Access"],
-  ["05 / Execution", "Proven Real Estate", "Uhad Tower is a completed and handed-over mixed-use development.", "Full cycle control"],
-  ["06 / Relationship", "Customer First Approach", "Quality, integrity, and customer satisfaction remain central to the group’s approach.", "Milestone Schedules"],
+  ["/assets/strength-heritage.svg", "/assets/strength-trend.svg", "01 / Experience", "Established Heritage", "More than three decades of business experience, with roots dating back to the first Toyota dealership in 1991", "3+ Decades of Experience"],
+  ["/assets/strength-leaf.svg", "/assets/strength-shield.svg", "02 / Diversification", "Diversified Business", "Experience across the automotive and real estate sectors, supporting a diverse business portfolio", "Cross-sector Experience"],
+  ["/assets/strength-globe.svg", "/assets/strength-ring.svg", "03 / Regional Roots", "Regional Expertise", "Strong regional connections and an understanding of the business and property landscape across Khyber Pakhtunkhwa", "Rooted in Khyber Pakhtunkhwa"],
+  ["/assets/strength-family.svg", "/assets/strength-shield.svg", "04 / Ownership", "Family Leadership", "Guided by generations of business experience and a shared commitment to growth", "Values-Led Leadership"],
+  ["/assets/strength-tools.svg", "/assets/strength-ring.svg", "05 / Execution", "Proven Project Delivery", "The successful completion and handover of Uhad Tower reflects the company's experience in real estate development", "Uhad Tower Delivered"],
+  ["/assets/strength-people.svg", "/assets/strength-trust.svg", "06 / Customer Commitment", "Customer-First Approach", "Quality, integrity, and customer satisfaction remain central to the company's approach to business.", "Built on Trust"],
 ];
 
 const delivery = [
-  ["Corporate Offices", "Multi-tenant business hubs"],
-  ["Residential Suites", "Fully handed over apartments"],
-  ["Completed & Handover", "Outstanding handovers"],
-  ["Commercial Retail", "Expansive open-area shops."],
+  ["/assets/strength-offices.svg", "Corporate Offices", "Multi-tenant business hubs"],
+  ["/assets/strength-home.svg", "Residential Apartments", "Units successfully delivered to owners"],
+  ["/assets/strength-complete.svg", "Project Completion", "Successfully completed and handed over"],
+  ["/assets/strength-retail.svg", "Commercial Retail", "Expansive open-area shops."],
 ];
 
 function Stat({ label, value }) {
@@ -50,33 +51,37 @@ export default function AboutPage() {
       </PageHero>
       <main>
         <section className="section">
-          <div className="wrap project">
-            <div className="project-visual about-portrait">
-              <img src="/assets/about-portrait.webp" alt="Abbasin Enterprises" />
+          <div className="wrap legacy">
+            <div className="legacy-mark">
+              <img src="/assets/abbasin-logo.svg" alt="Abbasin Builders and Developers" />
             </div>
-            <div className="project-copy">
-              <p className="eyebrow">The Developer</p>
-              <h2 className="display">A Legacy built on Trust &amp; Delivery</h2>
-              <p className="lede">Abbasin Enterprises is a diversified business group with interests in automotive and real estate. Rooted in Khyber Pakhtunkhwa and led by the Abbasin family, the group has grown from its automotive heritage into a multi-sector enterprise and a trusted name in Pakistan’s business landscape.</p>
-              <p className="lede">For more than three decades, Abbasin Enterprises has grown through a commitment to genuine quality, ethical dealing, and respect for every customer, partner, and colleague.</p>
+            <div className="legacy-copy">
+              <p className="eyebrow">Abbasin Builders &amp; Developers</p>
+                        <h2 className="display">A Legacy built on Trust<br />&amp; Delivery</h2>
+              <p className="lede">Abbasin Builders &amp; Developers is a Khyber Pakhtunkhwa-based real estate development company with over three decades of industry experience. Its reputation is built on integrity, quality, and customer focus</p>
+              <p className="lede">The company is committed to delivering well planned developments through quality construction and thoughtful planning, creating lasting value for its customers</p>
             </div>
           </div>
         </section>
         <section className="section">
           <div className="wrap">
             <div className="block-head center">
-              <p className="eyebrow">Why Abbasin Enterprises?</p>
+              <p className="eyebrow">Why Abbasin Builders &amp; Developers?</p>
               <h2 className="display">The Strength Behind Cantt Icon</h2>
             </div>
             <div className="strength-grid">
-              {strengths.map(([index, title, body, note]) => (
-                <article className="compliance" key={title}>
+              {strengths.map(([icon, mark, index, title, body, note]) => (
+                <article className="compliance strength-card" key={title}>
                   <div>
+                    <img src={icon} alt="" width="28" height="28" />
                     <p className="stat-label">{index}</p>
                     <h3>{title}</h3>
                     <p className="lede">{body}</p>
                   </div>
-                  <p className="stat-label">{note}</p>
+                  <div className="strength-foot">
+                    <p className="stat-label">{note}</p>
+                    <img src={mark} alt="" width="18" height="18" />
+                  </div>
                 </article>
               ))}
             </div>
@@ -86,20 +91,21 @@ export default function AboutPage() {
           <div className="wrap">
             <p className="eyebrow">Proven Delivery</p>
             <h2 className="display">Uhad Tower: A Completed Landmark</h2>
-            <p className="lede tower-copy">Uhad Tower is a landmark mixed-use development on Main Jamrud Road, combining retail, corporate offices, residential apartments, and dedicated basement parking within one structure.</p>
+            <p className="lede tower-copy">Located on Main Jamrud Road, Uhad Tower is a mixed-use development featuring commercial shops, corporate offices, residential apartments, and basement parking, bringing diverse spaces together within one development</p>
             <div className="delivery">
               <figure className="tower">
                 <img className="tower-photo" src="/assets/uhad-tower.webp" alt="Uhad Tower on Main Jamrud Road" />
                 <div className="tower-fade" />
+                <p className="tower-badge"><img src="/assets/check-light.svg" alt="" width="16" height="16" />100% Handed Over &amp; Occupied Since 2021</p>
                 <figcaption className="tower-caption">
-                  <p><img src="/assets/check-light.svg" alt="" width="16" height="16" />100% Handed Over &amp; Occupied Since 2021</p>
                   <p className="stat-label">Delievered Milestone</p>
                   <h3>Uhad Tower – Main Jamrud Road</h3>
                 </figcaption>
               </figure>
               <div className="delivery-grid">
-                {delivery.map(([title, body]) => (
-                  <article className="compliance" key={title}>
+                {delivery.map(([icon, title, body]) => (
+                  <article className="compliance strength-card" key={title}>
+                    <img src={icon} alt="" width="28" height="28" />
                     <h3>{title}</h3>
                     <p className="lede">{body}</p>
                   </article>
@@ -141,6 +147,20 @@ export default function AboutPage() {
         </section>
         <section className="section" id="visit">
           <div className="wrap"><VisitForm /></div>
+        </section>
+        <section className="section">
+          <div className="wrap">
+            <div className="cta-band">
+              <div>
+                <p className="kicker"><img src="/assets/dot.svg" alt="" width="10" height="10" /> Institutional Stewardship</p>
+                <h2 className="display">Experience the<br /><span>Abbasin Standard.</span></h2>
+                <p>Book a site visit to explore Cantt Icon – Corporate Square and learn more about available shops, offices, and investment opportunities.</p>
+              </div>
+              <Link className="btn" href="/visit">
+                Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />

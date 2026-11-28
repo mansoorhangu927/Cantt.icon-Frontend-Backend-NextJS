@@ -1103,7 +1103,7 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     }
     .hero-stats { grid-template-columns: 1fr 1fr; padding: 32px 24px 48px; }
     .stat-rule { display: none; }
-    .project, .developer, .space-grid, .contact-shell, .card-grid, .card-grid.three, .compliance-grid {
+    .project, .legacy, .developer, .space-grid, .contact-shell, .card-grid, .card-grid.three, .compliance-grid {
         grid-template-columns: 1fr;
     }
     .developer .tower { aspect-ratio: 3 / 4; height: auto; }
@@ -1457,7 +1457,49 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    background: #fbf8f3;
+    border-color: #e6dfd4;
+    box-shadow: none;
 }
+
+.strength-card > div:not(.strength-foot) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+.strength-card img { width: 28px; height: 28px; }
+
+.strength-foot {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.strength-foot img { width: 18px; height: 18px; }
+
+.legacy {
+    display: grid;
+    grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+    gap: 80px;
+    align-items: stretch;
+}
+
+.legacy-mark {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    padding: 48px 36px;
+}
+
+.legacy-mark img { width: min(100%, 230px); height: auto; }
+
+.legacy-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+
+.legacy-copy .display { max-width: 620px; font-size: 44px; line-height: 1.15; }
+
+.legacy-copy .lede { max-width: 760px; font-size: 18px; line-height: 1.55; color: var(--navy); }
 
 .about-portrait {
     width: min(100%, 376px);
@@ -1481,18 +1523,44 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     grid-template-columns: minmax(280px, 593px) 1fr;
     gap: 24px;
     margin-top: 32px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .tower { position: relative; margin: 0; min-height: 520px; border-radius: 16px; overflow: hidden; }
 
-.delivery .tower { max-width: 593px; }
+.delivery .tower {
+    max-width: none;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+}
 
 .tower-fade {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(20, 32, 47, 0.92), transparent 55%);
 }
+
+.delivery .tower-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(20, 32, 47, 0.55);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.delivery .tower-badge img { width: 16px; height: 16px; }
 
 .tower-caption {
     position: absolute;

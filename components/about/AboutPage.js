@@ -1,7 +1,15 @@
-import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
+import StatList from "@/components/ui/StatList";
+import SectionHead from "@/components/ui/SectionHead";
+import CtaBand from "@/components/ui/CtaBand";
+
+const heroStats = [
+  { label: "Founded", text: "1991 Flagship" },
+  { label: "Credibility", text: "100% on time" },
+  { label: "Location", text: "The Mall Road" },
+];
 
 const strengths = [
   ["/assets/strength-heritage.svg", "/assets/strength-trend.svg", "01 / Experience", "Established Heritage", "More than three decades of business experience, with roots dating back to the first Toyota dealership in 1991", "3+ Decades of Experience"],
@@ -19,33 +27,13 @@ const delivery = [
   ["/assets/strength-retail.svg", "Commercial Retail", "Expansive open-area shops."],
 ];
 
-function Stat({ label, value }) {
-  return (
-    <div className="stat">
-      <span>
-        <span className="stat-label">{label}</span>
-        <br />
-        {value}
-      </span>
-    </div>
-  );
-}
-
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About the Developer"
         title={<>Developed by<br /><span>Abbasin</span> Enterprises</>}
-        stats={
-          <>
-            <Stat label="Founded" value="1991 Flagship" />
-            <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-            <Stat label="Credibility" value="100% on time" />
-            <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-            <Stat label="Location" value="The Mall Road" />
-          </>
-        }
+        stats={<StatList items={heroStats} />}
       >
         <p className="lede">More than three decades of trust, quality, and long-term value creation, now shaping Cantt Icon – Corporate Square in Peshawar Cantt.</p>
       </PageHero>
@@ -65,10 +53,7 @@ export default function AboutPage() {
         </section>
         <section className="section">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Why Abbasin Builders &amp; Developers?</p>
-              <h2 className="display">The Strength Behind Cantt Icon</h2>
-            </div>
+            <SectionHead eyebrow="Why Abbasin Builders & Developers?" title="The Strength Behind Cantt Icon" />
             <div className="strength-grid">
               {strengths.map(([icon, mark, index, title, body, note]) => (
                 <article className="compliance strength-card" key={title}>
@@ -116,11 +101,12 @@ export default function AboutPage() {
         </section>
         <section className="section-dark">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow gold">Our Direction</p>
-              <h2 className="display">Vision &amp; Mission</h2>
-              <p className="lede">The foundational compass guiding Abbasin Enterprises&apos; enduring commercial and corporate stewardship.</p>
-            </div>
+            <SectionHead
+              eyebrow="Our Direction"
+              eyebrowClass="gold"
+              title="Vision & Mission"
+              lede="The foundational compass guiding Abbasin Enterprises' enduring commercial and corporate stewardship."
+            />
             <div className="card-grid">
               <article className="dark-card">
                 <p className="kicker">Core Purpose</p>
@@ -150,16 +136,11 @@ export default function AboutPage() {
         </section>
         <section className="section">
           <div className="wrap">
-            <div className="cta-band">
-              <div>
-                <p className="kicker"><img src="/assets/dot.svg" alt="" width="10" height="10" /> Institutional Stewardship</p>
-                <h2 className="display">Experience the<br /><span>Abbasin Standard.</span></h2>
-                <p>Book a site visit to explore Cantt Icon – Corporate Square and learn more about available shops, offices, and investment opportunities.</p>
-              </div>
-              <Link className="btn" href="/visit">
-                Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
-              </Link>
-            </div>
+            <CtaBand
+              kicker="Institutional Stewardship"
+              title={<>Experience the<br /><span>Abbasin Standard.</span></>}
+              text="Book a site visit to explore Cantt Icon – Corporate Square and learn more about available shops, offices, and investment opportunities."
+            />
           </div>
         </section>
       </main>

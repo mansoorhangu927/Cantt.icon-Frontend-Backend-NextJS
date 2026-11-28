@@ -5,6 +5,15 @@ import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import VisitForm from "@/components/visit/VisitForm";
 import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
+import StatList from "@/components/ui/StatList";
+import SectionHead from "@/components/ui/SectionHead";
+
+const heroStats = [
+  { icon: "/assets/icon-units.svg", text: "278 Units Available", wrapIcon: true },
+  { icon: "/assets/icon-handover.svg", iconWidth: 37, iconHeight: 37, text: "42 Months Guaranteed Handover", wrapIcon: true },
+  { id: "location", icon: "/assets/icon-location.svg", iconWidth: 30, iconHeight: 37, text: <>Peshawar<br />Cantt</>, wrapIcon: true },
+  { icon: "/assets/icon-secure.svg", text: "24/7 Secure Environment", wrapIcon: true },
+];
 
 export default function HomePage() {
   const [interest, setInterest] = useState("shop");
@@ -44,25 +53,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-stats">
-          <div className="stat">
-            <span className="stat-icon"><img src="/assets/icon-units.svg" alt="" width="50" height="50" /></span>
-            <span>278 Units Available</span>
-          </div>
-          <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-          <div className="stat">
-            <span className="stat-icon"><img src="/assets/icon-handover.svg" alt="" width="37" height="37" /></span>
-            <span>42 Months Guaranteed Handover</span>
-          </div>
-          <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-          <div className="stat">
-            <span className="stat-icon"><img src="/assets/icon-location.svg" alt="" width="30" height="37" /></span>
-            <span>Peshawar<br />Cantt</span>
-          </div>
-          <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-          <div className="stat">
-            <span className="stat-icon"><img src="/assets/icon-secure.svg" alt="" width="50" height="50" /></span>
-            <span>24/7 Secure Environment</span>
-          </div>
+          <StatList items={heroStats} />
         </div>
       </header>
 
@@ -140,11 +131,11 @@ export default function HomePage() {
 
         <section className="spaces" id="spaces">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Business Prospects</p>
-              <h2 className="display">Premium Retail &amp; Corporate Spaces</h2>
-              <p className="lede">Explore retail and corporate spaces designed to meet diverse business needs</p>
-            </div>
+            <SectionHead
+              eyebrow="Business Prospects"
+              title="Premium Retail & Corporate Spaces"
+              lede="Explore retail and corporate spaces designed to meet diverse business needs"
+            />
             <div className="space-grid">
               <article className="space-card">
                 <div className="space-photo">
@@ -188,11 +179,12 @@ export default function HomePage() {
 
         <section className="section-dark" id="amenities">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow gold">Amenities</p>
-              <h2 className="display">Convenience in Every Detail</h2>
-              <p className="lede">A range of modern amenities designed to enhance everyday convenience, comfort, and security</p>
-            </div>
+            <SectionHead
+              eyebrow="Amenities"
+              eyebrowClass="gold"
+              title="Convenience in Every Detail"
+              lede="A range of modern amenities designed to enhance everyday convenience, comfort, and security"
+            />
             <div className="card-grid">
               <article className="dark-card">
                 <div className="icon-tile"><img src="/assets/icon-07.svg" alt="" width="30" height="30" /></div>
@@ -227,11 +219,11 @@ export default function HomePage() {
 
         <section className="section" id="floor-plan">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Master Plan</p>
-              <h2 className="display">A Closer Look at the Floor Plans</h2>
-              <p className="lede">Explore the floor plans, unit distribution, and spatial arrangement across the building</p>
-            </div>
+            <SectionHead
+              eyebrow="Master Plan"
+              title="A Closer Look at the Floor Plans"
+              lede="Explore the floor plans, unit distribution, and spatial arrangement across the building"
+            />
             <div className="plan-switch" role="tablist">
               <button className="btn" type="button" role="tab" aria-pressed={plan === "shops"} onClick={() => setPlan("shops")}>
                 Commercial Shops (LG - 2nd)
@@ -274,11 +266,11 @@ export default function HomePage() {
 
         <section className="section approvals" id="approvals">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Regulatory Approvals</p>
-              <h2 className="display">Approved Foundations for Confident Investment</h2>
-              <p className="lede">Official approvals and adherence to applicable standards guide every phase of development</p>
-            </div>
+            <SectionHead
+              eyebrow="Regulatory Approvals"
+              title="Approved Foundations for Confident Investment"
+              lede="Official approvals and adherence to applicable standards guide every phase of development"
+            />
             <div className="compliance-grid">
               <article className="compliance">
                 <img src="/assets/icon-noc.svg" alt="" width="60" height="60" />

@@ -1,7 +1,9 @@
-import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
+import StatList from "@/components/ui/StatList";
+import SectionHead from "@/components/ui/SectionHead";
+import { ExploreCta } from "@/components/ui/CtaBand";
 
 const cards = [
   ["High-Speed Elevators, Capsule Lift & Escalators", "Provides quick and convenient access between floors.", "/assets/amenity-1.svg"],
@@ -14,18 +16,11 @@ const cards = [
   ["On-Site Parking", "Provides convenient parking for visitors.", "/assets/amenity-parking.svg"],
 ];
 
-function Stat({ icon, label, value }) {
-  return (
-    <div className="stat">
-      <img src={icon} alt="" width="50" height="50" />
-      <span>
-        <span className="stat-label">{label}</span>
-        <br />
-        {value}
-      </span>
-    </div>
-  );
-}
+const heroStats = [
+  { icon: "/assets/amenity-power.svg", label: "24/7 Power", text: "Generator grid" },
+  { icon: "/assets/amenity-safety.svg", label: "Dual Safety", text: "NFPA Certified" },
+  { icon: "/assets/amenity-time.svg", label: "42 Months", text: "Handover Timeline" },
+];
 
 export default function AmenitiesPage() {
   return (
@@ -35,26 +30,18 @@ export default function AmenitiesPage() {
         eyebrow="The Cantt Icon Experience"
         title={<>More Than Just a<br /><span>Business Address</span></>}
         media={<img className="hero-side" src="/assets/amenities-lifts.jpg" alt="High-speed lifts at Cantt Icon" />}
-        stats={
-          <>
-            <Stat icon="/assets/amenity-power.svg" label="24/7 Power" value="Generator grid" />
-            <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-            <Stat icon="/assets/amenity-safety.svg" label="Dual Safety" value="NFPA Certified" />
-            <img className="stat-rule" src="/assets/divider.svg" alt="" width="1" height="123" />
-            <Stat icon="/assets/amenity-time.svg" label="42 Months" value="Handover Timeline" />
-          </>
-        }
+        stats={<StatList items={heroStats} />}
       >
         <p className="lede">A thoughtfully planned commercial environment, complemented by modern facilities that support the everyday needs of businesses and visitors.</p>
       </PageHero>
       <main>
         <section className="section">
           <div className="wrap">
-            <div className="block-head center">
-              <p className="eyebrow">Infrastructure Standards</p>
-              <h2 className="display">Engineered for Flawless Operations</h2>
-              <p className="lede">Every detail is planned to support a secure, comfortable, and professional business environment.</p>
-            </div>
+            <SectionHead
+              eyebrow="Infrastructure Standards"
+              title="Engineered for Flawless Operations"
+              lede="Every detail is planned to support a secure, comfortable, and professional business environment."
+            />
             <div className="amenity-grid">
               {cards.map(([title, body, icon]) => (
                 <article className="compliance" key={title}>
@@ -81,25 +68,7 @@ export default function AmenitiesPage() {
             <SiteMap />
           </div>
         </section>
-        <section className="section">
-          <div className="wrap">
-            <div className="cta-band cta-center">
-              <div>
-                <p className="kicker"><img src="/assets/dot.svg" alt="" width="10" height="10" /> Invest with Certainty</p>
-                <h2 className="display">Ready to Explore Your Commercial Opportunity?</h2>
-                <p>Schedule an on-site walkthrough with our sales team to review floor layouts and reserve your preferred space.</p>
-              </div>
-              <div className="cta-actions">
-                <Link className="btn" href="/visit">
-                  Book a Site Visit <img src="/assets/arrow-sm.svg" alt="" width="12" height="12" />
-                </Link>
-                <a className="btn btn-line" href="tel:03000999981">
-                  <img src="/assets/footer-call.svg" alt="" width="16" height="16" /> Call: 0300-0999981
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ExploreCta />
       </main>
       <SiteFooter />
     </>

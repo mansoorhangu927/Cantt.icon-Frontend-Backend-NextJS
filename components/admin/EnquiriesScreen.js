@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { formatDate, loadEnquiries, STATUSES } from "@/lib/enquiries";
+import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
+import { deleteEnquiry, formatDate, loadEnquiries, STATUSES, updateEnquiry } from "@/lib/enquiries";
 
 const interests = ["All Interests", "Corporate Office", "Commercial Shop", "Multiple / Both"];
 
@@ -147,6 +148,11 @@ export default function EnquiriesScreen() {
   const [analytics, setAnalytics] = useState(null);
   const [query, setQuery] = useState("");
   const [interest, setInterest] = useState("All Interests");
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const [menuUp, setMenuUp] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const tableRef = useRef(null);
 
   useEffect(() => {
     const refresh = async () => setRows(await loadEnquiries());
@@ -164,6 +170,24 @@ export default function EnquiriesScreen() {
     return () => { stop = true; };
   }, [range]);
 
+  useEffect(() => {
+    if (!openMenuId) return;
+    const onPointer = (event) => {
+      if (tableRef.current && !tableRef.current.contains(event.target)) {
+        setOpenMenuId(null);
+      }
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpenMenuId(null);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenuId]);
+
   const visible = useMemo(() => rows.filter((row) => {
     const haystack = `${row.name} ${row.phone} ${row.email}`.toLowerCase();
     const matchesQuery = haystack.includes(query.trim().toLowerCase());
@@ -171,6 +195,24 @@ export default function EnquiriesScreen() {
     const matchesInterest = interest === "All Interests" || row.interest === interest;
     return matchesQuery && matchesStatus && matchesInterest;
   }), [rows, query, status, interest]);
+
+  async function handleStatusChange(id, nextStatus) {
+    setOpenMenuId(null);
+    await updateEnquiry(id, { status: nextStatus });
+    setRows((current) => current.map((item) => (item.id === id ? { ...item, status: nextStatus } : item)));
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await deleteEnquiry(deleteTarget.id);
+      setRows((current) => current.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   function exportCsv() {
     const header = ["S.No", "Name", "Phone", "Email", "Interested in", "Budget", "Source", "Preferred Date", "Preferred Time", "Status"];
@@ -372,7 +414,7 @@ export default function EnquiriesScreen() {
         </>
       ) : null}
 
-      <section className="admin-table-card" aria-label="Enquiries list">
+      <section className="admin-table-card" aria-label="Enquiries list" ref={tableRef}>
         <div className="admin-table-toolbar">
           <div className="admin-table-title">
             <h2>{status ? `${status} Requests` : "Recent Enquiries"}</h2>
@@ -405,29 +447,97 @@ export default function EnquiriesScreen() {
             <span>Visit Schedule</span>
             <span>Source</span>
             <span>Status</span>
+            <span>Action</span>
           </div>
-          {visible.length === 0 ? <p className="admin-empty">No enquiries match your current filters.</p> : visible.map((row, index) => (
-            <Link className="admin-row" href={`/admin/enquiries/${row.id}`} key={row.id}>
-              <span className="admin-row-num">{String(index + 1).padStart(2, "0")}</span>
-              <span className="admin-row-person">
-                <i className="admin-row-avatar" aria-hidden="true">{getInitials(row.name)}</i>
+          {visible.length === 0 ? <p className="admin-empty">No enquiries match your current filters.</p> : visible.map((row, index) => {
+            const isMenuOpen = openMenuId === row.id;
+            return (
+              <div className="admin-row" key={row.id}>
+                <span className="admin-row-num">{String(index + 1).padStart(2, "0")}</span>
+                <Link className="admin-row-person" href={`/admin/enquiries/${row.id}`}>
+                  <i className="admin-row-avatar" aria-hidden="true">{getInitials(row.name)}</i>
+                  <span>
+                    <strong>{row.name}</strong>
+                    <small>{row.phone} · {row.email}</small>
+                  </span>
+                </Link>
+                <span>{row.interest}</span>
+                <span>{row.budget || "Not discussed"}</span>
                 <span>
-                  <strong>{row.name}</strong>
-                  <small>{row.phone} · {row.email}</small>
+                  <strong>{formatDate(row.date)}</strong>
+                  <small>{row.time || "Flexible"}</small>
                 </span>
-              </span>
-              <span>{row.interest}</span>
-              <span>{row.budget || "Not discussed"}</span>
-              <span>
-                <strong>{formatDate(row.date)}</strong>
-                <small>{row.time || "Flexible"}</small>
-              </span>
-              <span><em className="admin-source-tag">{row.source || "Website"}</em></span>
-              <span><em className={`status status-${row.status.replace(" ", "")}`}>{row.status}</em></span>
-            </Link>
-          ))}
+                <span><em className="admin-source-tag">{row.source || "Website"}</em></span>
+                <span><em className={`status status-${row.status.replace(" ", "")}`}>{row.status}</em></span>
+                <div className="admin-row-actions">
+                  <button
+                    type="button"
+                    className="admin-row-action-btn"
+                    aria-expanded={isMenuOpen}
+                    aria-haspopup="menu"
+                    onClick={(event) => {
+                      if (isMenuOpen) {
+                        setOpenMenuId(null);
+                        return;
+                      }
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      const spaceBelow = window.innerHeight - rect.bottom;
+                      setMenuUp(spaceBelow < 360 && rect.top > spaceBelow);
+                      setOpenMenuId(row.id);
+                    }}
+                  >
+                    Actions
+                    <img src="/assets/admin-chevron.svg" alt="" width="8" height="4" />
+                  </button>
+                  {isMenuOpen ? (
+                    <div className={`admin-row-menu${menuUp ? " is-up" : ""}`} role="menu">
+                      <Link role="menuitem" href={`/admin/enquiries/${row.id}`} onClick={() => setOpenMenuId(null)}>
+                        View Details
+                      </Link>
+                      <Link role="menuitem" href={`/admin/enquiries/${row.id}?edit=1`} onClick={() => setOpenMenuId(null)}>
+                        Edit Enquiry
+                      </Link>
+                      <div className="admin-row-menu-divider" />
+                      <p className="admin-row-menu-label">Change Status</p>
+                      {STATUSES.map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          role="menuitem"
+                          className={row.status === item ? "is-current" : undefined}
+                          onClick={() => handleStatusChange(row.id, item)}
+                        >
+                          <i className={`admin-status-dot status-${item.replace(" ", "")}`} aria-hidden="true" />
+                          {item}
+                        </button>
+                      ))}
+                      <div className="admin-row-menu-divider" />
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="is-danger"
+                        onClick={() => {
+                          setOpenMenuId(null);
+                          setDeleteTarget({ id: row.id, name: row.name });
+                        }}
+                      >
+                        Delete Enquiry
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
+      <ConfirmDeleteModal
+        open={Boolean(deleteTarget)}
+        itemName={deleteTarget?.name}
+        deleting={deleting}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={confirmDelete}
+      />
     </AdminShell>
   );
 }

@@ -13,7 +13,7 @@ export function middleware(request) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  return NextResponse.rewrite(new URL("/not-found", request.url), { status: 404 });
+  return NextResponse.redirect(new URL("/", request.url));
 }
 
 export const config = {

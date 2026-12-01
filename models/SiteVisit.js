@@ -30,6 +30,11 @@ const SiteVisit = sequelize.define(
       defaultValue: "",
       field: "user_agent",
     },
+    environment: {
+      type: DataTypes.STRING(16),
+      allowNull: false,
+      defaultValue: "live",
+    },
   },
   {
     tableName: "site_visits",
@@ -39,6 +44,7 @@ const SiteVisit = sequelize.define(
     indexes: [
       { fields: ["visitor_id"] },
       { fields: ["path"] },
+      { fields: ["environment"] },
       { fields: ["created_at"] },
     ],
   },

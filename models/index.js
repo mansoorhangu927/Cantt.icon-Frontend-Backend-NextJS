@@ -1,3 +1,4 @@
+import { DataTypes } from "sequelize";
 import { sequelize } from "../lib/sequelize.js";
 import { hashPassword } from "../lib/password.js";
 import AdminUser from "./AdminUser.js";
@@ -16,6 +17,17 @@ export async function ensureDatabase() {
   const init = (async () => {
     await sequelize.authenticate();
     await sequelize.sync();
+
+    const queryInterface = sequelize.getQueryInterface();
+    const visitColumns = await queryInterface.describeTable("site_visits").catch(() => null);
+    if (visitColumns && !visitColumns.environment) {
+      await queryInterface.addColumn("site_visits", "environment", {
+        type: DataTypes.STRING(16),
+        allowNull: false,
+        defaultValue: "live",
+      });
+      await queryInterface.addIndex("site_visits", ["environment"]).catch(() => {});
+    }
 
     const adminCount = await AdminUser.count();
     if (adminCount === 0) {

@@ -10,7 +10,7 @@ const links = [
   { href: "/amenities", label: "Amenities" },
   { href: "/floor-plan", label: "Floor Plan" },
   { href: "/payment-plan", label: "Payment Plan" },
-  { label: "Blogs" },
+  { href: "/blogs", label: "Blogs" },
 ];
 
 export default function SiteNav() {
@@ -31,7 +31,9 @@ export default function SiteNav() {
               </a>
             );
           }
-          const active = pathname === link.href;
+          const active = link.href === "/"
+            ? pathname === "/"
+            : pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
             <Link key={link.href} className={active ? "active" : undefined} href={link.href} onClick={() => setOpen(false)}>
               {link.label}

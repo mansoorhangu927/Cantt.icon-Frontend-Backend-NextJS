@@ -8,6 +8,7 @@ import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
 import StatList from "@/components/ui/StatList";
 import SectionHead from "@/components/ui/SectionHead";
 import FloorExplorer from "@/components/floor-plan/FloorExplorer";
+import PricingPlanSection from "@/components/payment/PricingPlanSection";
 
 const heroStats = [
   { icon: "/assets/icon-units.svg", text: "278 Units Available", wrapIcon: true },
@@ -223,6 +224,11 @@ export default function HomePage() {
           eyebrow="Master Plan"
           title="A Closer Look at the Floor Plans"
           lede="Explore the floor plans, unit distribution, and spatial arrangement across the building"
+        />
+
+        <PricingPlanSection
+          id="payment-plan"
+          eyebrow="Payment Plan"
         />
 
         <section className="section" id="developer">

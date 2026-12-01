@@ -1882,7 +1882,11 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     margin-bottom: 28px;
 }
 
-.pricing-head .block-head { margin-bottom: 0; }
+.pricing-head .block-head {
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: 0;
+}
 
 .pricing-head .btn { flex: none; }
 

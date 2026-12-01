@@ -21,12 +21,16 @@ function formatToday() {
   });
 }
 
+let cachedUser = null;
+let cachedRows = [];
+let hasLoadedSession = false;
+
 export function AdminShell({ title, lede, action, children }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [rows, setRows] = useState([]);
-  const [user, setUser] = useState(null);
-  const [ready, setReady] = useState(false);
+  const [rows, setRows] = useState(cachedRows);
+  const [user, setUser] = useState(cachedUser);
+  const [ready, setReady] = useState(hasLoadedSession);
   const [filter, setFilter] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [sideOpen, setSideOpen] = useState(false);
@@ -36,29 +40,46 @@ export function AdminShell({ title, lede, action, children }) {
     let stop = false;
     const refresh = async () => {
       const response = await fetch("/api/enquiries");
-      if (response.ok && !stop) setRows(await response.json());
+      if (response.ok && !stop) {
+        const data = await response.json();
+        cachedRows = data;
+        setRows(data);
+      }
     };
     const refreshSession = async () => {
       const session = await fetch("/api/admin/session");
       if (!session.ok) {
+        cachedUser = null;
+        hasLoadedSession = false;
         router.replace("/admin/login");
         return false;
       }
       const data = await session.json().catch(() => ({}));
-      if (!stop && data.user) setUser(data.user);
+      if (!stop && data.user) {
+        cachedUser = data.user;
+        hasLoadedSession = true;
+        setUser(data.user);
+      }
       return true;
     };
 
     (async () => {
       const ok = await refreshSession();
       if (!ok) return;
+      if (!stop) {
+        hasLoadedSession = true;
+        setReady(true);
+      }
       await refresh();
-      if (!stop) setReady(true);
     })();
 
     const onProfileUpdated = (event) => {
-      if (event.detail) setUser(event.detail);
-      else refreshSession();
+      if (event.detail) {
+        cachedUser = event.detail;
+        setUser(event.detail);
+      } else {
+        refreshSession();
+      }
     };
 
     window.addEventListener("cantt-enquiries", refresh);
@@ -97,7 +118,14 @@ export function AdminShell({ title, lede, action, children }) {
     };
   }, [menuOpen, sideOpen]);
 
-  if (!ready) return null;
+  if (!ready) {
+    return (
+      <div className="admin-boot-loader" role="status" aria-live="polite">
+        <div className="admin-spinner" aria-hidden="true" />
+        <p>Loading Cantt Icon Admin...</p>
+      </div>
+    );
+  }
 
   const count = (status) => rows.filter((row) => row.status === status).length;
   const newCount = count("New");
@@ -111,6 +139,9 @@ export function AdminShell({ title, lede, action, children }) {
     .join("") || "AD";
 
   async function logout() {
+    cachedUser = null;
+    cachedRows = [];
+    hasLoadedSession = false;
     await fetch("/api/admin/logout", { method: "POST" });
     router.replace("/admin/login");
   }
@@ -149,7 +180,7 @@ export function AdminShell({ title, lede, action, children }) {
                   <rect x="3" y="14" width="7" height="7" rx="1.5" />
                   <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 </svg>
-                Dashboard &amp; Enquiries
+                Dashboard
               </span>
               <span className="admin-nav-count">{rows.length}</span>
             </Link>
@@ -167,6 +198,15 @@ export function AdminShell({ title, lede, action, children }) {
                 <span className="admin-nav-count">{count(status)}</span>
               </Link>
             ))}
+            <p className="admin-nav-label">Content</p>
+            <Link className={pathname.startsWith("/admin/blogs") ? "is-active" : undefined} href="/admin/blogs">
+              <span className="admin-nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                Blogs &amp; Insights
+              </span>
+            </Link>
             <p className="admin-nav-label">Account</p>
             <Link className={pathname === "/admin/profile" ? "is-active" : undefined} href="/admin/profile">
               <span className="admin-nav-item">

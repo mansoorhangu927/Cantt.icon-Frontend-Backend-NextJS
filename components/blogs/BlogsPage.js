@@ -5,12 +5,13 @@ import { useState } from "react";
 import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { ExploreCta } from "@/components/ui/CtaBand";
-import { blogFilters, posts } from "@/lib/posts";
+import { blogFilters, posts as fallbackPosts } from "@/lib/posts";
 
-export default function BlogsPage() {
+export default function BlogsPage({ initialPosts }) {
+  const posts = initialPosts && initialPosts.length > 0 ? initialPosts : fallbackPosts;
   const [filter, setFilter] = useState("All Insights");
-  const featured = posts.find((post) => post.featured);
-  const recentPosts = posts.filter((post) => !post.featured);
+  const featured = posts.find((post) => post.featured) || posts[0];
+  const recentPosts = posts.filter((post) => post.slug !== featured?.slug);
   const showFeatured = Boolean(featured) && (filter === "All Insights" || filter === featured.category);
   const visibleRecent = recentPosts.filter((post) => filter === "All Insights" || post.category === filter);
   const totalShown = (showFeatured ? 1 : 0) + visibleRecent.length;

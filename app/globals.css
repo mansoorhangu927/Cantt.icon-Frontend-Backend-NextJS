@@ -1639,6 +1639,18 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .article li { margin: 0 0 12px; font-size: 18px; line-height: 1.7; color: var(--muted); }
 
+.article-html p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; color: var(--muted); }
+.article-html ol { margin: 0 0 24px; padding-left: 22px; }
+.article-html a { color: var(--gold); text-decoration: underline; }
+.article-html blockquote {
+    margin: 20px 0;
+    padding: 14px 20px;
+    border-left: 3px solid var(--gold);
+    background: rgba(195, 154, 102, 0.08);
+    color: var(--navy);
+    font-style: italic;
+}
+
 .hero-copy.is-split {
     width: min(1320px, calc(100% - 48px));
     flex-direction: row;

@@ -1,21 +1,24 @@
 import { notFound } from "next/navigation";
 import ArticlePage from "@/components/blogs/ArticlePage";
-import { getPost, posts } from "@/lib/posts";
+import { getBlogPostBySlug, listBlogPosts } from "@/lib/blog-store";
 
-export function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
-  return { title: post ? `${post.title} | Cantt Icon` : "Article | Cantt Icon" };
+  const post = await getBlogPostBySlug(slug);
+  if (!post) return { title: "Article | Cantt Icon" };
+  return {
+    title: post.metaTitle || `${post.title} | Cantt Icon`,
+    description: post.metaDescription || post.excerpt || undefined,
+  };
 }
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
-  const morePosts = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const allPosts = await listBlogPosts();
+  const morePosts = allPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
   return <ArticlePage post={post} morePosts={morePosts} />;
 }

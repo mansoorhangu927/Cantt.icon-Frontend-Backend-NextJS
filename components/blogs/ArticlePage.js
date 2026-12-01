@@ -52,6 +52,9 @@ export default function ArticlePage({ post, morePosts = [] }) {
             {post.coords ? <figcaption><span />{post.coords}</figcaption> : null}
           </figure>
           {(post.body || []).map((block, index) => {
+            if (block.type === "html") {
+              return <div className="article-html" key={index} dangerouslySetInnerHTML={{ __html: block.html }} />;
+            }
             if (block.type === "h2") return <h2 key={`${index}-${block.text}`}>{block.text}</h2>;
             if (block.type === "h3") return <h3 key={`${index}-${block.text}`}>{block.text}</h3>;
             if (block.type === "list") {

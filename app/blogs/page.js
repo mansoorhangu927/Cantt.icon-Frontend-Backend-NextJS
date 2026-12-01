@@ -1,7 +1,13 @@
 import BlogsPage from "@/components/blogs/BlogsPage";
+import { listBlogPosts } from "@/lib/blog-store";
 
-export const metadata = { title: "Blogs & Insights | Cantt Icon Corporate Square" };
+export const dynamic = "force-dynamic";
 
-export default function Page() {
-  return <BlogsPage />;
+export const metadata = {
+  title: "Blogs & Insights | Cantt Icon Corporate Square",
+};
+
+export default async function Page() {
+  const posts = await listBlogPosts();
+  return <BlogsPage initialPosts={posts} />;
 }

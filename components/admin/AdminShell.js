@@ -12,6 +12,15 @@ function getGreeting() {
   return "Good Evening";
 }
 
+function formatToday() {
+  return new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 export function AdminShell({ title, lede, action, children }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -180,13 +189,23 @@ export function AdminShell({ title, lede, action, children }) {
       </aside>
       <div className="admin-main">
         <header className="admin-top">
-          <div>
-            <p>{getGreeting()}, {displayName}</p>
-            <span className="admin-top-sub">{user?.email || "Cantt Icon Corporate Square"}</span>
+          <div className="admin-top-left">
+            <div className="admin-top-greeting">
+              <p>{getGreeting()}, {displayName}</p>
+              <span className="admin-top-date">{formatToday()}</span>
+            </div>
           </div>
           <div className="admin-top-actions">
+            <Link className="admin-top-site" href="/" target="_blank" rel="noopener noreferrer" title="Open public website">
+              <span>Live Site</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M14 3h7v7" />
+                <path d="M10 14L21 3" />
+                <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+              </svg>
+            </Link>
             <Link className="admin-bell" href="/admin/enquiries?status=New" title={`${newCount} new enquiries`}>
-              <img src="/assets/admin-bell.svg" alt="New enquiries" width="24" height="24" />
+              <img src="/assets/admin-bell.svg" alt="New enquiries" width="20" height="20" />
               {newCount > 0 ? <em className="admin-bell-badge">{newCount}</em> : null}
             </Link>
             <div className="admin-user-menu" ref={menuRef}>
@@ -200,7 +219,7 @@ export function AdminShell({ title, lede, action, children }) {
                 <span className="admin-avatar-initials" aria-hidden="true">{initials}</span>
                 <span className="admin-user-meta">
                   <strong>{displayName}</strong>
-                  <small>{user?.role || "admin"}</small>
+                  <small>{user?.email || user?.role || "admin"}</small>
                 </span>
                 <img className="admin-user-caret" src="/assets/admin-chevron.svg" alt="" width="10" height="6" />
               </button>
@@ -211,12 +230,23 @@ export function AdminShell({ title, lede, action, children }) {
                     <span>{user?.email}</span>
                   </div>
                   <Link role="menuitem" href="/admin/profile" onClick={() => setMenuOpen(false)}>
-                    Update Profile &amp; Password
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5" />
+                    </svg>
+                    Profile &amp; Password
                   </Link>
                   <Link role="menuitem" href="/admin/enquiries" onClick={() => setMenuOpen(false)}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
                     Enquiries Dashboard
                   </Link>
                   <button type="button" role="menuitem" className="is-danger" onClick={logout}>
+                    <img src="/assets/admin-logout.svg" alt="" width="15" height="15" />
                     Log out
                   </button>
                 </div>

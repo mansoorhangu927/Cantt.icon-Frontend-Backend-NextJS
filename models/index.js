@@ -16,7 +16,6 @@ export async function ensureDatabase() {
 
   const init = (async () => {
     await sequelize.authenticate();
-    await sequelize.sync();
 
     const queryInterface = sequelize.getQueryInterface();
     const visitColumns = await queryInterface.describeTable("site_visits").catch(() => null);
@@ -26,8 +25,9 @@ export async function ensureDatabase() {
         allowNull: false,
         defaultValue: "live",
       });
-      await queryInterface.addIndex("site_visits", ["environment"]).catch(() => {});
     }
+
+    await sequelize.sync();
 
     const adminCount = await AdminUser.count();
     if (adminCount === 0) {

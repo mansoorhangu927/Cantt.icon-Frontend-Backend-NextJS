@@ -1609,10 +1609,20 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     height: 42px;
     padding: 0;
     border: 0;
+    border-radius: 50%;
     background: transparent;
     cursor: pointer;
     color: var(--beige);
     font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.share-row button:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
 }
 
 .share-row img { width: 42px; height: 42px; }

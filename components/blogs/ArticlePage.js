@@ -45,7 +45,7 @@ export default function ArticlePage({ post, morePosts = [] }) {
             <p>By {post.byline || post.author || "Editorial Desk"} <span>|</span> {post.published || post.date}{post.time ? <> <span>|</span> {post.time}</> : null}</p>
             <div className="share-row">
               <button type="button" aria-label="Share on Facebook" onClick={() => share("facebook")}><img src="/assets/share-facebook.svg" alt="" width="42" height="42" /></button>
-              <button type="button" aria-label="Share on X" onClick={() => share("twitter")}>X</button>
+              <button type="button" aria-label="Share on X" onClick={() => share("twitter")}><img src="/assets/share-x.svg" alt="" width="42" height="42" /></button>
               <button type="button" aria-label="Share on WhatsApp" onClick={() => share("whatsapp")}><img src="/assets/share-whatsapp.svg" alt="" width="42" height="42" /></button>
               <button type="button" aria-label="Copy link" title="Copy link" onClick={() => share("link")}><img src="/assets/share-link.svg" alt="" width="42" height="42" /></button>
               {copied ? <span className="share-copied">Copied</span> : null}

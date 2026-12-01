@@ -19,6 +19,22 @@ function getVisitorId() {
   }
 }
 
+function isLocalHost(hostname) {
+  if (!hostname) return false;
+  const host = hostname.toLowerCase();
+  return (
+    host === "localhost"
+    || host === "127.0.0.1"
+    || host === "::1"
+    || host === "0.0.0.0"
+    || host.endsWith(".local")
+    || host.endsWith(".localhost")
+    || /^192\.168\./.test(host)
+    || /^10\./.test(host)
+    || /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  );
+}
+
 export default function VisitTracker() {
   const pathname = usePathname();
 
@@ -26,6 +42,7 @@ export default function VisitTracker() {
     if (!pathname || pathname.startsWith("/admin")) return;
     const visitorId = getVisitorId();
     if (!visitorId) return;
+    const environment = isLocalHost(window.location.hostname) ? "local" : "live";
 
     fetch("/api/analytics/visit", {
       method: "POST",
@@ -34,6 +51,7 @@ export default function VisitTracker() {
         path: pathname,
         visitorId,
         referrer: document.referrer || "",
+        environment,
       }),
       keepalive: true,
     }).catch(() => {});

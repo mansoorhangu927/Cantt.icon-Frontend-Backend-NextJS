@@ -4,19 +4,25 @@ import { useState } from "react";
 import SectionHead from "@/components/ui/SectionHead";
 import { floors, highlights, floorMark } from "./floorData";
 
-export default function FloorExplorer() {
+export default function FloorExplorer({
+  id,
+  headClassName = "floor-head",
+  eyebrow = "Architectural Layout",
+  title = "Explore Every Floor",
+  lede = "Discover the spaces, facilities and experiences across every level",
+}) {
   const [floorId, setFloorId] = useState("second");
   const active = floors.find((item) => item.id === floorId) || floors[3];
   const downloadName = active.mark ? `${active.mark[0]}${active.mark[1]} Floor` : active.name;
 
   return (
-    <section className="section">
+    <section className="section" id={id}>
       <div className="wrap floor-stack">
         <SectionHead
-          className="floor-head"
-          eyebrow="Architectural Layout"
-          title="Explore Every Floor"
-          lede="Discover the spaces, facilities and experiences across every level"
+          className={headClassName}
+          eyebrow={eyebrow}
+          title={title}
+          lede={lede}
         />
         <div className="floor-tabs" role="tablist" aria-label="Floors">
           {floors.map((item) => (

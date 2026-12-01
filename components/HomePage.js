@@ -7,6 +7,7 @@ import VisitForm from "@/components/visit/VisitForm";
 import SiteMap, { MAP_URL } from "@/components/location/SiteMap";
 import StatList from "@/components/ui/StatList";
 import SectionHead from "@/components/ui/SectionHead";
+import FloorExplorer from "@/components/floor-plan/FloorExplorer";
 
 const heroStats = [
   { icon: "/assets/icon-units.svg", text: "278 Units Available", wrapIcon: true },
@@ -17,7 +18,6 @@ const heroStats = [
 
 export default function HomePage() {
   const [interest, setInterest] = useState("shop");
-  const [plan, setPlan] = useState("shops");
 
   function requestAvailability(value) {
     setInterest(value);
@@ -217,32 +217,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="floor-plan">
-          <div className="wrap">
-            <SectionHead
-              eyebrow="Master Plan"
-              title="A Closer Look at the Floor Plans"
-              lede="Explore the floor plans, unit distribution, and spatial arrangement across the building"
-            />
-            <div className="plan-switch" role="tablist">
-              <button className="btn" type="button" role="tab" aria-pressed={plan === "shops"} onClick={() => setPlan("shops")}>
-                Commercial Shops (LG - 2nd)
-              </button>
-              <button className="btn" type="button" role="tab" aria-pressed={plan === "offices"} onClick={() => setPlan("offices")}>
-                Corporate Offices (3rd - 6th)
-              </button>
-            </div>
-            <img
-              className="floor"
-              src="/assets/floorplan.webp"
-              alt={plan === "shops"
-                ? "Floor plan for commercial shops, lower ground to second floor"
-                : "Floor plan for corporate offices, third to sixth floor"}
-              width="1160"
-              height="632"
-            />
-          </div>
-        </section>
+        <FloorExplorer
+          id="floor-plan"
+          headClassName="floor-head is-center"
+          eyebrow="Master Plan"
+          title="A Closer Look at the Floor Plans"
+          lede="Explore the floor plans, unit distribution, and spatial arrangement across the building"
+        />
 
         <section className="section" id="developer">
           <div className="wrap developer">

@@ -20,6 +20,13 @@ export async function POST(request) {
     return Response.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("Failed to record site visit:", error?.message || error);
-    return Response.json({ ok: false, skipped: true }, { status: 200 });
+    return Response.json(
+      {
+        ok: false,
+        skipped: true,
+        code: error?.original?.code || error?.parent?.code || error?.code || error?.name || "DB_ERROR",
+      },
+      { status: 200 },
+    );
   }
 }

@@ -5,12 +5,9 @@ import { useState } from "react";
 import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { ExploreCta } from "@/components/ui/CtaBand";
-import { posts } from "@/lib/posts";
 
-export default function ArticlePage({ post }) {
+export default function ArticlePage({ post, morePosts = [] }) {
   const [copied, setCopied] = useState(false);
-  const morePosts = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
-
   function share(kind) {
     const url = window.location.href;
     const text = post.title;

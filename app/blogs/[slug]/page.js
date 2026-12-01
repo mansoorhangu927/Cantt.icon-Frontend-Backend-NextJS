@@ -16,5 +16,6 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-  return <ArticlePage post={post} />;
+  const morePosts = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
+  return <ArticlePage post={post} morePosts={morePosts} />;
 }

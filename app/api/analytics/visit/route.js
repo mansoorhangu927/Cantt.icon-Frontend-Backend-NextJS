@@ -19,7 +19,7 @@ export async function POST(request) {
     });
     return Response.json({ ok: true }, { status: 201 });
   } catch (error) {
-    console.error("Failed to record site visit:", error);
-    return Response.json({ ok: false }, { status: 500 });
+    console.error("Failed to record site visit:", error?.message || error);
+    return Response.json({ ok: false, skipped: true }, { status: 200 });
   }
 }

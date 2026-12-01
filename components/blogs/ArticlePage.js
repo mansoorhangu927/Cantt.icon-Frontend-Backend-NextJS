@@ -6,6 +6,10 @@ import SiteNav from "@/components/layout/SiteNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { ExploreCta } from "@/components/ui/CtaBand";
 
+function normalizeArticleHtml(html) {
+  return String(html || "").replace(/&nbsp;|\u00a0/gi, " ");
+}
+
 export default function ArticlePage({ post, morePosts = [] }) {
   const [copied, setCopied] = useState(false);
   function share(kind) {
@@ -53,7 +57,7 @@ export default function ArticlePage({ post, morePosts = [] }) {
           </figure>
           {(post.body || []).map((block, index) => {
             if (block.type === "html") {
-              return <div className="article-html" key={index} dangerouslySetInnerHTML={{ __html: block.html }} />;
+              return <div className="article-html" key={index} dangerouslySetInnerHTML={{ __html: normalizeArticleHtml(block.html) }} />;
             }
             if (block.type === "h2") return <h2 key={`${index}-${block.text}`}>{block.text}</h2>;
             if (block.type === "h3") return <h3 key={`${index}-${block.text}`}>{block.text}</h3>;

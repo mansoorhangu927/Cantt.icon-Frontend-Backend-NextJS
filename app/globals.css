@@ -1555,7 +1555,7 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .light-page .nav { background: var(--header-dark); }
 
-.article { max-width: 1320px; }
+.article { max-width: 1320px; min-width: 0; }
 
 .article-top {
     display: flex;
@@ -1602,7 +1602,7 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .article-meta span { opacity: 0.3; margin: 0 8px; }
 
-.share-row { display: flex; gap: 12px; }
+.share-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .share-row button {
     width: 42px;
@@ -1624,9 +1624,11 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 .article-hero figcaption {
     position: absolute;
     left: 30px;
+    right: 30px;
     bottom: 30px;
     color: var(--light);
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
 }
@@ -1639,6 +1641,12 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
 
 .article li { margin: 0 0 12px; font-size: 18px; line-height: 1.7; color: var(--muted); }
 
+.article-html { overflow-wrap: anywhere; }
+.article-html img,
+.article-html video,
+.article-html iframe { max-width: 100%; height: auto; border-radius: 12px; }
+.article-html pre { max-width: 100%; overflow-x: auto; }
+.article-html table { display: block; max-width: 100%; overflow-x: auto; }
 .article-html p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; color: var(--muted); }
 .article-html ol { margin: 0 0 24px; padding-left: 22px; }
 .article-html a { color: var(--gold); text-decoration: underline; }
@@ -2361,9 +2369,21 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     .pricing-grid { grid-template-columns: 1fr; }
     .feature-story img { height: 260px; }
     .blog-card { min-height: 300px; padding: 20px; }
-    .article-hero { min-height: 260px; margin-bottom: 28px; }
-    .article-hero img { height: 260px; }
-    .article-hero figcaption { left: 16px; bottom: 16px; font-size: 13px; }
+    .article-top { gap: 10px; margin-bottom: 12px; }
+    .article-top .eyebrow { font-size: 16px; line-height: 1.35; }
+    .article .display { font-size: 28px; line-height: 1.22; }
+    .article h2 { font-size: 24px; line-height: 1.3; margin: 22px 0 10px; }
+    .article h3 { font-size: 20px; line-height: 1.35; margin: 18px 0 10px; }
+    .article li,
+    .article-html p,
+    .article .lede { font-size: 16px; line-height: 1.65; }
+    .article-meta { margin: 14px 0 20px; gap: 12px; font-size: 14px; }
+    .share-row { gap: 10px; }
+    .article-hero { min-height: 240px; margin-bottom: 24px; }
+    .article-hero img { height: 240px; }
+    .article-hero figcaption { left: 16px; right: 16px; bottom: 16px; font-size: 13px; }
+    .article-more { margin-top: 40px; padding-top: 32px; }
+    .article-more .recent-head h2 { margin: 0; font-size: 26px; }
     .page-hero .hero-stats:not(.is-wide),
     .hero-stats:not(.is-wide) { grid-template-columns: 1fr; }
     .message { padding: 28px 18px; }

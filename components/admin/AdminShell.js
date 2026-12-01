@@ -77,14 +77,17 @@ export function AdminShell({ title, lede, action, children }) {
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !sideOpen) return;
     const onPointer = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+      if (menuOpen && menuRef.current && !menuRef.current.contains(event.target)) {
         setMenuOpen(false);
       }
     };
     const onKey = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setSideOpen(false);
+      }
     };
     document.addEventListener("mousedown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -92,7 +95,7 @@ export function AdminShell({ title, lede, action, children }) {
       document.removeEventListener("mousedown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [menuOpen, sideOpen]);
 
   if (!ready) return null;
 
@@ -114,7 +117,14 @@ export function AdminShell({ title, lede, action, children }) {
 
   return (
     <div className="admin-app">
-      <aside className={`admin-side${sideOpen ? " is-open" : ""}`}>
+      {sideOpen ? (
+        <div
+          className="admin-side-backdrop"
+          aria-hidden="true"
+          onClick={() => setSideOpen(false)}
+        />
+      ) : null}
+      <aside className={`admin-side${sideOpen ? " is-open" : ""}`} aria-label="Sidebar">
         <div className="admin-side-head">
           <Link className="admin-logo" href="/admin/enquiries" aria-label="Cantt Icon Corporate Square">
             <img src="/assets/logo.png" alt="Cantt Icon Corporate Square" />
@@ -122,11 +132,10 @@ export function AdminShell({ title, lede, action, children }) {
           <button
             type="button"
             className="admin-side-toggle"
-            aria-expanded={sideOpen}
-            aria-label={sideOpen ? "Close navigation" : "Open navigation"}
-            onClick={() => setSideOpen((open) => !open)}
+            aria-label="Close navigation"
+            onClick={() => setSideOpen(false)}
           >
-            {sideOpen ? "✕" : "☰"}
+            ✕
           </button>
         </div>
         <div className="admin-side-body">
@@ -190,6 +199,19 @@ export function AdminShell({ title, lede, action, children }) {
       <div className="admin-main">
         <header className="admin-top">
           <div className="admin-top-left">
+            <button
+              type="button"
+              className="admin-top-menu"
+              aria-expanded={sideOpen}
+              aria-label="Open sidebar navigation"
+              onClick={() => setSideOpen(true)}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
             <div className="admin-top-greeting">
               <p>{getGreeting()}, {displayName}</p>
               <span className="admin-top-date">{formatToday()}</span>

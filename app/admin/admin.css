@@ -266,7 +266,27 @@
     border-bottom: 1px solid #e6e0d6;
 }
 
-.admin-top-left { display: flex; align-items: center; gap: 14px; }
+.admin-top-left { display: flex; align-items: center; gap: 12px; }
+
+.admin-top-menu {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid #e6e0d6;
+    background: #faf8f4;
+    color: #1b2a41;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+}
+
+.admin-top-menu:hover {
+    border-color: #c39a66;
+    background: #fff;
+}
+
+.admin-side-backdrop { display: none; }
 
 .admin-top-greeting { display: flex; flex-direction: column; gap: 2px; }
 
@@ -1051,12 +1071,32 @@
     .admin-login, .admin-app, .admin-form-grid, .admin-profile-grid, .admin-analytics-grid { grid-template-columns: 1fr; }
     .admin-kpi-grid { grid-template-columns: 1fr 1fr; }
     .admin-pipeline { grid-template-columns: repeat(3, 1fr); }
-    .admin-side { position: static; height: auto; min-height: 0; padding: 14px 20px; }
-    .admin-side-head { justify-content: space-between; padding-bottom: 0; border-bottom: 0; }
+    .admin-top-menu { display: inline-grid; }
+    .admin-side-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 25, 38, 0.55);
+        backdrop-filter: blur(2px);
+        z-index: 50;
+    }
+    .admin-side {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 272px;
+        height: 100vh;
+        padding: 20px 14px 28px;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.28);
+    }
+    .admin-side.is-open { transform: translateX(0); }
+    .admin-side-head { justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .admin-logo { width: 128px; height: 54px; }
     .admin-side-toggle { display: inline-grid; place-items: center; }
-    .admin-side-body { display: none; padding-top: 14px; }
-    .admin-side.is-open .admin-side-body { display: flex; }
     .admin-login-visual { min-height: 360px; }
     .admin-login-card { margin: 28vh 32px 32px; width: auto; padding: 28px; }
     .admin-login-panel { padding: 48px 32px; gap: 40px; }

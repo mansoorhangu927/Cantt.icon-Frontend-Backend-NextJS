@@ -2,15 +2,26 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { STATUSES } from "@/lib/enquiries";
+
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good Morning";
+  if (hour < 17) return "Good Afternoon";
+  return "Good Evening";
+}
 
 export function AdminShell({ title, lede, action, children }) {
   const router = useRouter();
   const pathname = usePathname();
   const [rows, setRows] = useState([]);
+  const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
   const [filter, setFilter] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sideOpen, setSideOpen] = useState(false);
+  const menuRef = useRef(null);
 
   useEffect(() => {
     let stop = false;
@@ -18,30 +29,74 @@ export function AdminShell({ title, lede, action, children }) {
       const response = await fetch("/api/enquiries");
       if (response.ok && !stop) setRows(await response.json());
     };
-    (async () => {
+    const refreshSession = async () => {
       const session = await fetch("/api/admin/session");
       if (!session.ok) {
         router.replace("/admin/login");
-        return;
+        return false;
       }
+      const data = await session.json().catch(() => ({}));
+      if (!stop && data.user) setUser(data.user);
+      return true;
+    };
+
+    (async () => {
+      const ok = await refreshSession();
+      if (!ok) return;
       await refresh();
       if (!stop) setReady(true);
     })();
+
+    const onProfileUpdated = (event) => {
+      if (event.detail) setUser(event.detail);
+      else refreshSession();
+    };
+
     window.addEventListener("cantt-enquiries", refresh);
+    window.addEventListener("cantt-admin-profile", onProfileUpdated);
     return () => {
       stop = true;
       window.removeEventListener("cantt-enquiries", refresh);
+      window.removeEventListener("cantt-admin-profile", onProfileUpdated);
     };
   }, [router]);
 
   useEffect(() => {
     setFilter(new URLSearchParams(window.location.search).get("status") || "");
+    setMenuOpen(false);
+    setSideOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointer = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   if (!ready) return null;
 
   const count = (status) => rows.filter((row) => row.status === status).length;
+  const newCount = count("New");
   const allActive = pathname === "/admin/enquiries" && !filter;
+  const displayName = user?.name || "Admin";
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "AD";
 
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" });
@@ -50,34 +105,123 @@ export function AdminShell({ title, lede, action, children }) {
 
   return (
     <div className="admin-app">
-      <aside className="admin-side">
-        <div>
+      <aside className={`admin-side${sideOpen ? " is-open" : ""}`}>
+        <div className="admin-side-head">
           <Link className="admin-logo" href="/admin/enquiries" aria-label="Cantt Icon Corporate Square">
             <img src="/assets/logo.png" alt="Cantt Icon Corporate Square" />
           </Link>
-          <nav>
+          <button
+            type="button"
+            className="admin-side-toggle"
+            aria-expanded={sideOpen}
+            aria-label={sideOpen ? "Close navigation" : "Open navigation"}
+            onClick={() => setSideOpen((open) => !open)}
+          >
+            {sideOpen ? "✕" : "☰"}
+          </button>
+        </div>
+        <div className="admin-side-body">
+          <nav aria-label="Admin navigation">
+            <p className="admin-nav-label">Overview</p>
             <Link className={allActive ? "is-active" : undefined} href="/admin/enquiries">
-              All Enquiries <span>{rows.length}</span>
+              <span className="admin-nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                Dashboard &amp; Enquiries
+              </span>
+              <span className="admin-nav-count">{rows.length}</span>
             </Link>
-            <p>Status</p>
+            <p className="admin-nav-label">Enquiry Status</p>
             {STATUSES.map((status) => (
-              <Link key={status} className={filter === status ? "is-active" : undefined} href={`/admin/enquiries?status=${encodeURIComponent(status)}`}>
-                {status} <span>{count(status)}</span>
+              <Link
+                key={status}
+                className={filter === status ? "is-active" : undefined}
+                href={`/admin/enquiries?status=${encodeURIComponent(status)}`}
+              >
+                <span className="admin-nav-item">
+                  <i className={`admin-status-dot status-${status.replace(" ", "")}`} aria-hidden="true" />
+                  {status}
+                </span>
+                <span className="admin-nav-count">{count(status)}</span>
               </Link>
             ))}
+            <p className="admin-nav-label">Account</p>
+            <Link className={pathname === "/admin/profile" ? "is-active" : undefined} href="/admin/profile">
+              <span className="admin-nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5" />
+                </svg>
+                Profile &amp; Password
+              </span>
+            </Link>
+            <Link href="/" target="_blank" rel="noopener noreferrer">
+              <span className="admin-nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M14 3h7v7" />
+                  <path d="M10 14L21 3" />
+                  <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+                </svg>
+                View Website
+              </span>
+            </Link>
           </nav>
+          <div className="admin-side-foot">
+            <button type="button" className="admin-side-logout" onClick={logout}>
+              <img src="/assets/admin-logout.svg" alt="" width="18" height="18" />
+              <span>Log out</span>
+            </button>
+          </div>
         </div>
-        <button type="button" onClick={logout}>
-          <img src="/assets/admin-logout.svg" alt="" width="19" height="20" />
-          Log out
-        </button>
       </aside>
       <div className="admin-main">
         <header className="admin-top">
-          <p>Good Morning, Admin</p>
           <div>
-            <span className="admin-bell"><img src="/assets/admin-bell.svg" alt="" width="24" height="24" /></span>
-            <img className="admin-avatar" src="/assets/admin-avatar.png" alt="" width="50" height="50" />
+            <p>{getGreeting()}, {displayName}</p>
+            <span className="admin-top-sub">{user?.email || "Cantt Icon Corporate Square"}</span>
+          </div>
+          <div className="admin-top-actions">
+            <Link className="admin-bell" href="/admin/enquiries?status=New" title={`${newCount} new enquiries`}>
+              <img src="/assets/admin-bell.svg" alt="New enquiries" width="24" height="24" />
+              {newCount > 0 ? <em className="admin-bell-badge">{newCount}</em> : null}
+            </Link>
+            <div className="admin-user-menu" ref={menuRef}>
+              <button
+                type="button"
+                className="admin-user-trigger"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <span className="admin-avatar-initials" aria-hidden="true">{initials}</span>
+                <span className="admin-user-meta">
+                  <strong>{displayName}</strong>
+                  <small>{user?.role || "admin"}</small>
+                </span>
+                <img className="admin-user-caret" src="/assets/admin-chevron.svg" alt="" width="10" height="6" />
+              </button>
+              {menuOpen ? (
+                <div className="admin-dropdown" role="menu">
+                  <div className="admin-dropdown-head">
+                    <strong>{displayName}</strong>
+                    <span>{user?.email}</span>
+                  </div>
+                  <Link role="menuitem" href="/admin/profile" onClick={() => setMenuOpen(false)}>
+                    Update Profile &amp; Password
+                  </Link>
+                  <Link role="menuitem" href="/admin/enquiries" onClick={() => setMenuOpen(false)}>
+                    Enquiries Dashboard
+                  </Link>
+                  <button type="button" role="menuitem" className="is-danger" onClick={logout}>
+                    Log out
+                  </button>
+                </div>
+              ) : null}
+            </div>
           </div>
         </header>
         <div className="admin-body">

@@ -1,5 +1,6 @@
 import { Montserrat } from "next/font/google";
 import Motion from "@/components/Motion";
+import VisitTracker from "@/components/VisitTracker";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={montserrat.variable}>
       <body>
         <Motion />
+        <VisitTracker />
         {children}
         <WhatsAppButton />
       </body>

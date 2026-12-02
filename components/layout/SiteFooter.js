@@ -47,6 +47,9 @@ export default function SiteFooter() {
             <a href="https://www.instagram.com/cantticon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <img src="/assets/icon-instagram.svg" alt="" width="16" height="16" />
             </a>
+            <a href="https://www.linkedin.com/company/cantt-icon-corporate-square" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <img src="/assets/icon-linkedin.svg" alt="" width="16" height="16" />
+            </a>
           </div>
         </div>
       </div>

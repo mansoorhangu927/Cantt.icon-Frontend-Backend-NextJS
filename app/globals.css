@@ -821,7 +821,7 @@ button, input, select, textarea {
 
 .social-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -865,6 +865,9 @@ button, input, select, textarea {
     background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 42%, #d6249f 62%, #285aeb 92%);
 }
 .social-instagram:hover { border-color: #d6249f; }
+
+.social-linkedin .social-mark { background: #0a66c2; }
+.social-linkedin:hover { border-color: #0a66c2; }
 
 .social-whatsapp .social-mark { background: #25d366; }
 .social-whatsapp:hover { border-color: #25d366; }

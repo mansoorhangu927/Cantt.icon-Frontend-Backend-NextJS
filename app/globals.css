@@ -812,12 +812,30 @@ button, input, select, textarea {
 .socials {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 16px;
+    gap: 14px;
+    padding-top: 24px;
     border-top: 1px solid #e2dcd1;
 }
 
 .socials p { margin: 0; font-size: 18px; }
+
+.socials-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.socials .socials-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.socials-sub {
+    font-size: 13px;
+    color: var(--muted);
+}
 
 .social-row {
     display: grid;
@@ -828,35 +846,71 @@ button, input, select, textarea {
 .social {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
-    min-height: 48px;
-    padding: 6px 8px 6px 6px;
-    border-radius: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
     border: 1px solid var(--border-light);
     background: #fff;
     color: var(--navy);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
+    text-decoration: none;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .social:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(20, 32, 47, 0.08);
+    box-shadow: 0 10px 22px rgba(20, 32, 47, 0.08);
 }
 
 .social-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     display: grid;
     place-items: center;
     flex: none;
 }
 
 .social-mark svg { width: 16px; height: 16px; display: block; }
+
+.social-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.social-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--navy);
+}
+
+.social-handle {
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.social-arrow {
+    display: inline-flex;
+    color: var(--muted);
+    opacity: 0.5;
+    flex: none;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.social:hover .social-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+    color: var(--beige);
+}
 
 .social-facebook .social-mark { background: #1877f2; }
 .social-facebook:hover { border-color: #1877f2; }
@@ -1160,9 +1214,11 @@ input:focus, select:focus, textarea:focus, .choice.is-selected {
     .contact-info, .contact-form { padding: 24px; }
     .contact-info { gap: 24px; padding-top: 8px; }
     .socials p { font-size: 13px; }
+    .socials .socials-title { font-size: 15px; }
+    .socials-sub { font-size: 12px; }
     .social-row { grid-template-columns: 1fr; gap: 8px; }
-    .social { min-height: 44px; padding: 6px 10px 6px 6px; gap: 8px; font-size: 14px; }
-    .social-mark { width: 28px; height: 28px; }
+    .social { padding: 10px 12px; }
+    .social-mark { width: 32px; height: 32px; }
     .contact-form input,
     .contact-form select,
     .contact-form textarea {

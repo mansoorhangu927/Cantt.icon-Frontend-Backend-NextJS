@@ -13,6 +13,9 @@ export default function ProfileScreen() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [passwordMsg, setPasswordMsg] = useState({ type: "", text: "" });
   const [savingPassword, setSavingPassword] = useState(false);
 
@@ -126,35 +129,62 @@ export default function ProfileScreen() {
           <div className="admin-form-grid">
             <label className="span-2">
               Current Password
-              <input
-                type="password"
-                required
-                value={currentPassword}
-                onChange={(event) => setCurrentPassword(event.target.value)}
-                placeholder="Enter current password"
-              />
+              <div className="admin-password">
+                <input
+                  type={showCurrent ? "text" : "password"}
+                  required
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                  placeholder="Enter current password"
+                />
+                <button
+                  type="button"
+                  aria-label={showCurrent ? "Hide current password" : "Show current password"}
+                  onClick={() => setShowCurrent((value) => !value)}
+                >
+                  <img src="/assets/admin-eye.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
             </label>
             <label className="span-2">
               New Password
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={newPassword}
-                onChange={(event) => setNewPassword(event.target.value)}
-                placeholder="Minimum 6 characters"
-              />
+              <div className="admin-password">
+                <input
+                  type={showNew ? "text" : "password"}
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                  placeholder="Minimum 6 characters"
+                />
+                <button
+                  type="button"
+                  aria-label={showNew ? "Hide new password" : "Show new password"}
+                  onClick={() => setShowNew((value) => !value)}
+                >
+                  <img src="/assets/admin-eye.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
             </label>
             <label className="span-2">
               Confirm New Password
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={confirmPassword}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                placeholder="Re-enter new password"
-              />
+              <div className="admin-password">
+                <input
+                  type={showConfirm ? "text" : "password"}
+                  required
+                  minLength={6}
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  placeholder="Re-enter new password"
+                />
+                <button
+                  type="button"
+                  aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                  onClick={() => setShowConfirm((value) => !value)}
+                >
+                  <img src="/assets/admin-eye.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
             </label>
           </div>
           {passwordMsg.text ? (

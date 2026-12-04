@@ -6,22 +6,31 @@ import { useState } from "react";
 export default function LoginScreen() {
   const router = useRouter();
   const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   async function onSubmit(event) {
     event.preventDefault();
+    if (loading) return;
     setError("");
+    setLoading(true);
     const data = new FormData(event.currentTarget);
-    const response = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: data.get("email"), password: data.get("password") }),
-    });
-    if (!response.ok) {
-      setError("Email or password is incorrect.");
-      return;
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.get("email"), password: data.get("password") }),
+      });
+      if (!response.ok) {
+        setError("Email or password is incorrect.");
+        setLoading(false);
+        return;
+      }
+      router.replace("/admin/enquiries");
+    } catch {
+      setError("Unable to sign in right now. Please try again.");
+      setLoading(false);
     }
-    router.replace("/admin/enquiries");
   }
 
   return (
@@ -49,9 +58,15 @@ export default function LoginScreen() {
               <img src="/assets/admin-eye.svg" alt="" width="24" height="24" />
             </button>
           </div>
-          <p></p>
-          <span>    {error ? <p className="admin-error">{error}</p> : null}</span>
-          <button className="admin-submit" type="submit">Login</button>
+          {error ? <p className="admin-error">{error}</p> : null}
+          <button className="admin-submit" type="submit" disabled={loading} aria-busy={loading}>
+            {loading ? (
+              <>
+                <span className="admin-btn-spinner" aria-hidden="true" />
+                Signing in...
+              </>
+            ) : "Login"}
+          </button>
         </form>
       </section>
     </div>

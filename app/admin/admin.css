@@ -193,10 +193,30 @@
     transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
 }
 
-.admin-login-panel .admin-submit:hover {
+.admin-login-panel .admin-submit:hover:not(:disabled) {
     background: #8f6031;
     transform: translateY(-1px);
     box-shadow: 0 10px 24px rgba(164, 113, 61, 0.25);
+}
+
+.admin-login-panel .admin-submit:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+.admin-btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: admin-spin 0.7s linear infinite;
+}
+
+@keyframes admin-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .admin-error {

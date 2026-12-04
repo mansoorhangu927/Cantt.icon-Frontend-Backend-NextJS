@@ -28,10 +28,10 @@ export default function LoginScreen() {
     <div className="admin-login">
       <section className="admin-login-visual">
         <img src="/assets/hero.webp" alt="" />
-        <div className="admin-login-card">
+        {/* <div className="admin-login-card">
           <h1>Welcome to<br />Cantt Icon!</h1>
           <p>Your gateway to smarter business management</p>
-        </div>
+        </div> */}
       </section>
       <section className="admin-login-panel">
         <a className="admin-login-logo" href="/" aria-label="Cantt Icon">

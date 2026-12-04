@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { addEnquiry } from "@/lib/enquiries";
 
 const interestLabels = {
@@ -10,8 +10,8 @@ const interestLabels = {
 };
 
 const pageInterests = [
-  ["office", "Corporate Office"],
-  ["shop", "Commercial Shop"],
+  ["office", "Corporate Offices"],
+  ["shop", "Commercial Shops"],
   ["both", "Multiple / Both"],
 ];
 
@@ -73,13 +73,26 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
   const floor = variant === "floor";
   const choices = page || floor;
   const [localInterest, setLocalInterest] = useState(page || floor ? "office" : "shop");
-  const [toast, setToast] = useState("");
+  const [modal, setModal] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [today, setToday] = useState("");
   const [visitDate, setVisitDate] = useState("");
-  const toastTimer = useRef(null);
 
   useEffect(() => {
-    setVisitDate(new Date().toLocaleDateString("en-CA"));
+    const currentDate = new Date().toLocaleDateString("en-CA");
+    setToday(currentDate);
+    setVisitDate(currentDate);
   }, []);
+
+  useEffect(() => {
+    if (!modal) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") setModal(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [modal]);
+
   const interest = controlledInterest ?? localInterest;
 
   function setInterest(value) {
@@ -89,8 +102,10 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
 
   async function onSubmit(event) {
     event.preventDefault();
+    if (submitting) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    setSubmitting(true);
     try {
       await addEnquiry({
         name: data.get("fullName"),
@@ -104,14 +119,24 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
         source: "Website",
       });
     } catch {
-      setToast("The enquiry could not be saved. Please try again.");
+      setSubmitting(false);
+      setModal({
+        type: "error",
+        title: "Submission Failed",
+        message: "The enquiry could not be saved. Please try again.",
+      });
       return;
     }
-    setToast("Your site visit enquiry has been received. Our team will contact you shortly.");
-    window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(""), 4000);
+    setSubmitting(false);
+    setModal({
+      type: "success",
+      title: page ? "Site Visit Request Received!" : "Enquiry Submitted!",
+      message: "Your site visit enquiry has been received. Our team will contact you shortly.",
+    });
     form.reset();
-    setVisitDate(new Date().toLocaleDateString("en-CA"));
+    const currentDate = new Date().toLocaleDateString("en-CA");
+    setToday(currentDate);
+    setVisitDate(currentDate);
     setInterest(page || floor ? "office" : "shop");
   }
 
@@ -203,8 +228,8 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
             ) : (
               <div className="select">
                 <select id="interest" name="interest" required value={interest} onChange={(event) => setInterest(event.target.value)}>
-                  <option value="shop">Retail Shop</option>
-                  <option value="office">Corporate Office</option>
+                  <option value="shop">Commercial Shops</option>
+                  <option value="office">Corporate Offices</option>
                   <option value="both">Multiple / Both</option>
                 </select>
                 <img src="/assets/icon-chevron.svg" alt="" width="14" height="14" />
@@ -215,8 +240,16 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
             <div className="field grow">
               <label htmlFor="visitDate">Preferred Date*</label>
               <div className="select">
-                <input id="visitDate" name="visitDate" type="date" required value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
-                <img src="/assets/icon-calendar.svg" alt="" width="12" height="12" />
+                <input
+                  id="visitDate"
+                  name="visitDate"
+                  type="date"
+                  min={today || undefined}
+                  required
+                  value={visitDate}
+                  onChange={(event) => setVisitDate(event.target.value)}
+                />
+                <img src="/assets/icon-calendar.svg" alt="" width="14" height="14" />
               </div>
             </div>
             <div className="field grow">
@@ -248,7 +281,9 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
             <textarea id="message" name="message" placeholder={page || floor ? "Tell us if you require floor blueprints, specific square footage, or multiple visitor parking spaces..." : "Tell us about your requirements.."} />
           </div>
         </div>
-        <button className="btn" type="submit">{page ? "Confirm Site Visit Request" : "Submit Enquiry"}</button>
+        <button className="btn" type="submit" disabled={submitting}>
+          {submitting ? "Submitting..." : page ? "Confirm Site Visit Request" : "Submit Enquiry"}
+        </button>
       </form>
       {floor ? (
         <div className="socials">
@@ -285,7 +320,36 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
           ))}
         </div>
       </div>}
-      <div className="toast" hidden={!toast} role="status">{toast}</div>
+      {modal ? (
+        <div className="visit-modal-backdrop" onClick={() => setModal(null)}>
+          <div
+            className="visit-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="visitModalTitle"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={`visit-modal-icon${modal.type === "error" ? " is-error" : ""}`} aria-hidden="true">
+              {modal.type === "error" ? (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              ) : (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              )}
+            </div>
+            <h3 id="visitModalTitle">{modal.title}</h3>
+            <p>{modal.message}</p>
+            <button type="button" className="btn" onClick={() => setModal(null)}>
+              Done
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

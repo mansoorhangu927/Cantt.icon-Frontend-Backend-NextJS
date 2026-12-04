@@ -1192,7 +1192,7 @@
 
 .admin-row {
     display: grid;
-    grid-template-columns: 48px 1.5fr 1fr 0.85fr 1fr 0.75fr 130px 104px;
+    grid-template-columns: 32px 44px 1.5fr 1fr 0.85fr 1fr 0.75fr 130px 104px;
     gap: 12px;
     align-items: center;
     padding: 14px 22px;
@@ -1204,6 +1204,93 @@
 
 .admin-row:not(.admin-row-head):hover {
     background: #faf8f4;
+}
+
+.admin-row.is-selected {
+    background: rgba(195, 154, 102, 0.08);
+}
+
+.admin-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.admin-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: #a4713d;
+    cursor: pointer;
+    margin: 0;
+}
+
+.admin-bulk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 22px;
+    background: #faf6ef;
+    border-top: 1px solid #ece4d6;
+    border-bottom: 1px solid #ece4d6;
+}
+
+.admin-bulk-count {
+    font-size: 13px;
+    color: #1b2a41;
+}
+
+.admin-bulk-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-bulk-select select {
+    height: 38px;
+    min-width: 165px;
+    font-size: 13px;
+}
+
+.admin-bulk-delete,
+.admin-bulk-clear {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-bulk-delete {
+    border: 1px solid rgba(217, 45, 32, 0.28);
+    background: #fef3f2;
+    color: #b42318;
+}
+
+.admin-bulk-delete:hover:not(:disabled) {
+    background: #fee4e2;
+}
+
+.admin-bulk-clear {
+    border: 1px solid #dfd7ca;
+    background: #fff;
+    color: #4f5d70;
+}
+
+.admin-bulk-clear:hover:not(:disabled) {
+    background: #f5f1ea;
+}
+
+.admin-bulk-delete:disabled,
+.admin-bulk-clear:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .admin-row-head {
@@ -2712,11 +2799,11 @@
     }
 
     .admin-row {
-        grid-template-columns: 44px 1.5fr 1fr 1fr 124px 96px;
+        grid-template-columns: 32px 44px 1.5fr 1fr 1fr 124px 96px;
     }
 
-    .admin-row>span:nth-child(4),
-    .admin-row>span:nth-child(6) {
+    .admin-row>span:nth-child(5),
+    .admin-row>span:nth-child(7) {
         display: none;
     }
 }
@@ -2810,8 +2897,8 @@
         padding: 16px;
     }
 
-    .admin-row>span:nth-child(4),
-    .admin-row>span:nth-child(6) {
+    .admin-row>span:nth-child(5),
+    .admin-row>span:nth-child(7) {
         display: block;
     }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { addEnquiry } from "@/lib/enquiries";
 
 const interestLabels = {
@@ -86,11 +87,19 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
 
   useEffect(() => {
     if (!modal) return;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (event) => {
       if (event.key === "Escape") setModal(null);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
   }, [modal]);
 
   const interest = controlledInterest ?? localInterest;
@@ -268,10 +277,13 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
             <label htmlFor="budget">Budget Range</label>
             <div className="select">
               <select id="budget" name="budget" defaultValue="">
-                <option value="">PKR</option>
+                <option value="">Select Budget Range (PKR)</option>
                 <option>Under PKR 5,000,000</option>
                 <option>PKR 5,000,000 – 15,000,000</option>
-                <option>Above PKR 15,000,000</option>
+                <option>PKR 15,000,000 – 25,000,000</option>
+                <option>PKR 25,000,000 – 50,000,000</option>
+                <option>PKR 50,000,000 – 100,000,000</option>
+                <option>Above PKR 100,000,000</option>
               </select>
               <img src="/assets/icon-chevron.svg" alt="" width="14" height="14" />
             </div>
@@ -320,36 +332,39 @@ export default function VisitForm({ interest: controlledInterest, onInterest, la
           ))}
         </div>
       </div>}
-      {modal ? (
-        <div className="visit-modal-backdrop" onClick={() => setModal(null)}>
-          <div
-            className="visit-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="visitModalTitle"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className={`visit-modal-icon${modal.type === "error" ? " is-error" : ""}`} aria-hidden="true">
-              {modal.type === "error" ? (
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="12" y1="8" x2="12" y2="12" />
-                  <line x1="12" y1="16" x2="12.01" y2="16" />
-                </svg>
-              ) : (
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              )}
-            </div>
-            <h3 id="visitModalTitle">{modal.title}</h3>
-            <p>{modal.message}</p>
-            <button type="button" className="btn" onClick={() => setModal(null)}>
-              Done
-            </button>
-          </div>
-        </div>
-      ) : null}
+      {modal && typeof document !== "undefined"
+        ? createPortal(
+            <div className="visit-modal-backdrop" onClick={() => setModal(null)}>
+              <div
+                className="visit-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="visitModalTitle"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className={`visit-modal-icon${modal.type === "error" ? " is-error" : ""}`} aria-hidden="true">
+                  {modal.type === "error" ? (
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="8" x2="12" y2="12" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                  ) : (
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  )}
+                </div>
+                <h3 id="visitModalTitle">{modal.title}</h3>
+                <p>{modal.message}</p>
+                <button type="button" className="btn" onClick={() => setModal(null)}>
+                  Done
+                </button>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

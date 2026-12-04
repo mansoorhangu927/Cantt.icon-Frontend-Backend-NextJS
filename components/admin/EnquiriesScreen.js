@@ -152,6 +152,9 @@ export default function EnquiriesScreen() {
   const [menuUp, setMenuUp] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const tableRef = useRef(null);
 
   useEffect(() => {
@@ -208,9 +211,56 @@ export default function EnquiriesScreen() {
     try {
       await deleteEnquiry(deleteTarget.id);
       setRows((current) => current.filter((item) => item.id !== deleteTarget.id));
+      setSelectedIds((current) => current.filter((id) => id !== deleteTarget.id));
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
+    }
+  }
+
+  const allVisibleSelected = visible.length > 0 && visible.every((row) => selectedIds.includes(row.id));
+
+  function toggleSelectAll() {
+    const visibleIds = visible.map((row) => row.id);
+    if (allVisibleSelected) {
+      setSelectedIds((current) => current.filter((id) => !visibleIds.includes(id)));
+    } else {
+      setSelectedIds((current) => Array.from(new Set([...current, ...visibleIds])));
+    }
+  }
+
+  function toggleSelectOne(id) {
+    setSelectedIds((current) => (
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    ));
+  }
+
+  async function handleBulkStatusChange(nextStatus) {
+    if (!nextStatus || selectedIds.length === 0 || bulkBusy) return;
+    setBulkBusy(true);
+    try {
+      await Promise.all(selectedIds.map((id) => updateEnquiry(id, { status: nextStatus })));
+      setRows((current) => current.map((item) => (
+        selectedIds.includes(item.id) ? { ...item, status: nextStatus } : item
+      )));
+      setSelectedIds([]);
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
+  async function confirmBulkDelete() {
+    if (selectedIds.length === 0 || bulkBusy) return;
+    setDeleting(true);
+    setBulkBusy(true);
+    try {
+      await Promise.all(selectedIds.map((id) => deleteEnquiry(id)));
+      setRows((current) => current.filter((item) => !selectedIds.includes(item.id)));
+      setSelectedIds([]);
+      setBulkDeleteOpen(false);
+    } finally {
+      setDeleting(false);
+      setBulkBusy(false);
     }
   }
 
@@ -438,8 +488,54 @@ export default function EnquiriesScreen() {
             ) : null}
           </div>
         </div>
+        {selectedIds.length > 0 ? (
+          <div className="admin-bulk-bar" role="region" aria-label="Bulk actions">
+            <span className="admin-bulk-count">
+              <strong>{selectedIds.length}</strong> {selectedIds.length === 1 ? "enquiry" : "enquiries"} selected
+            </span>
+            <div className="admin-bulk-actions">
+              <label className="admin-select admin-bulk-select">
+                <select
+                  aria-label="Bulk change status"
+                  value=""
+                  disabled={bulkBusy}
+                  onChange={(event) => handleBulkStatusChange(event.target.value)}
+                >
+                  <option value="" disabled>Change Status...</option>
+                  {STATUSES.map((item) => (
+                    <option key={item} value={item}>{item}</option>
+                  ))}
+                </select>
+                <img src="/assets/admin-chevron.svg" alt="" width="8" height="4" />
+              </label>
+              <button
+                type="button"
+                className="admin-bulk-delete"
+                disabled={bulkBusy}
+                onClick={() => setBulkDeleteOpen(true)}
+              >
+                Delete Selected
+              </button>
+              <button
+                type="button"
+                className="admin-bulk-clear"
+                disabled={bulkBusy}
+                onClick={() => setSelectedIds([])}
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        ) : null}
         <div className="admin-table">
           <div className="admin-row admin-row-head">
+            <label className="admin-check" aria-label="Select all visible enquiries">
+              <input
+                type="checkbox"
+                checked={allVisibleSelected}
+                onChange={toggleSelectAll}
+              />
+            </label>
             <span>#</span>
             <span>Visitor</span>
             <span>Interested In</span>
@@ -451,8 +547,16 @@ export default function EnquiriesScreen() {
           </div>
           {visible.length === 0 ? <p className="admin-empty">No enquiries match your current filters.</p> : visible.map((row, index) => {
             const isMenuOpen = openMenuId === row.id;
+            const isSelected = selectedIds.includes(row.id);
             return (
-              <div className="admin-row" key={row.id}>
+              <div className={`admin-row${isSelected ? " is-selected" : ""}`} key={row.id}>
+                <label className="admin-check" aria-label={`Select enquiry from ${row.name}`}>
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => toggleSelectOne(row.id)}
+                  />
+                </label>
                 <span className="admin-row-num">{String(index + 1).padStart(2, "0")}</span>
                 <Link className="admin-row-person" href={`/admin/enquiries/${row.id}`}>
                   <i className="admin-row-avatar" aria-hidden="true">{getInitials(row.name)}</i>
@@ -537,6 +641,14 @@ export default function EnquiriesScreen() {
         deleting={deleting}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
+      />
+      <ConfirmDeleteModal
+        open={bulkDeleteOpen}
+        count={selectedIds.length}
+        itemName={selectedIds.length === 1 ? rows.find((item) => item.id === selectedIds[0])?.name : undefined}
+        deleting={deleting}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={confirmBulkDelete}
       />
     </AdminShell>
   );

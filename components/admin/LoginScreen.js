@@ -27,7 +27,7 @@ export default function LoginScreen() {
   return (
     <div className="admin-login">
       <section className="admin-login-visual">
-        <img src="/assets/admin-login.webp" alt="" />
+        <img src="/assets/hero.webp" alt="" />
         <div className="admin-login-card">
           <h1>Welcome to<br />Cantt Icon!</h1>
           <p>Your gateway to smarter business management</p>
@@ -49,8 +49,8 @@ export default function LoginScreen() {
               <img src="/assets/admin-eye.svg" alt="" width="24" height="24" />
             </button>
           </div>
-          <a href="/admin/login">Forgot Password?</a>
-          {error ? <p className="admin-error">{error}</p> : null}
+          <p></p>
+          <span>    {error ? <p className="admin-error">{error}</p> : null}</span>
           <button className="admin-submit" type="submit">Login</button>
         </form>
       </section>

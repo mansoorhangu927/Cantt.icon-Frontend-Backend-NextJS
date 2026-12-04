@@ -10,7 +10,7 @@ const links = [
   { href: "/amenities", label: "Amenities" },
   { href: "/floor-plan", label: "Floor Plan" },
   { href: "/payment-plan", label: "Payment Plan" },
-  { href: "/blogs", label: "Blogs" },
+  // { href: "/blogs", label: "Blogs" },
 ];
 
 export default function SiteNav() {

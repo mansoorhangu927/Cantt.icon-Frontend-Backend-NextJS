@@ -253,7 +253,7 @@ export default function EnquiriesScreen() {
       lede="Real-time overview of website visitors, lead conversion, and commercial enquiries."
       action={(
         <div className="admin-head-actions">
-          {!status ? (
+          {/* {!status ? (
             <div className="admin-range-tabs" role="tablist" aria-label="Visitor time range">
               {ranges.map((item) => (
                 <button
@@ -268,7 +268,7 @@ export default function EnquiriesScreen() {
                 </button>
               ))}
             </div>
-          ) : null}
+          ) : null} */}
           <button className="admin-export" type="button" onClick={exportCsv}>
             <img src="/assets/admin-export.svg" alt="" width="16" height="16" /> Export CSV
           </button>
@@ -278,7 +278,7 @@ export default function EnquiriesScreen() {
         </div>
       )}
     >
-      {!status ? (
+      {/* {!status ? (
         <>
           <section className="admin-kpi-grid" aria-label="Site overview">
             <article className="admin-kpi-card">
@@ -412,7 +412,7 @@ export default function EnquiriesScreen() {
             </section>
           ) : null}
         </>
-      ) : null}
+      ) : null} */}
 
       <section className="admin-table-card" aria-label="Enquiries list" ref={tableRef}>
         <div className="admin-table-toolbar">

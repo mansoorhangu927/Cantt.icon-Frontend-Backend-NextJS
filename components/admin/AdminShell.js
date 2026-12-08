@@ -25,7 +25,7 @@ let cachedUser = null;
 let cachedRows = [];
 let hasLoadedSession = false;
 
-export function AdminShell({ title, lede, action, children }) {
+export function AdminShell({ title, lede, action, breadcrumbs = [], children }) {
   const router = useRouter();
   const pathname = usePathname();
   const [rows, setRows] = useState(cachedRows);
@@ -300,6 +300,33 @@ export function AdminShell({ title, lede, action, children }) {
         <div className="admin-body">
           <div className="admin-head">
             <div>
+              {breadcrumbs.length > 0 ? (
+                <nav className="admin-breadcrumbs" aria-label="Breadcrumb">
+                  <ol>
+                    {[{ label: "Dashboard", href: "/admin/enquiries" }, ...breadcrumbs].map((crumb, index, list) => {
+                      const isLast = index === list.length - 1;
+                      return (
+                        <li key={`${crumb.label}-${index}`}>
+                          {isLast ? (
+                            <span aria-current="page">{crumb.label}</span>
+                          ) : crumb.onClick ? (
+                            <button type="button" onClick={crumb.onClick}>{crumb.label}</button>
+                          ) : crumb.href ? (
+                            <Link href={crumb.href}>{crumb.label}</Link>
+                          ) : (
+                            <span>{crumb.label}</span>
+                          )}
+                          {!isLast ? (
+                            <svg className="admin-breadcrumb-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="m9 18 6-6-6-6" />
+                            </svg>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </nav>
+              ) : null}
               <h1>{title}</h1>
               {lede ? <p>{lede}</p> : null}
             </div>

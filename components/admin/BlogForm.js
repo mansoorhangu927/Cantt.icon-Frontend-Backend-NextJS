@@ -262,6 +262,7 @@ export default function BlogForm({ blogId = null }) {
   return (
     <AdminShell
       title={isEdit ? "Edit Blog" : "Add New Blog"}
+      breadcrumbs={[{ label: "Blogs & Insights", href: "/admin/blogs" }, { label: isEdit ? "Edit Blog" : "Add New Blog" }]}
       lede="Create, optimize for SEO, and publish articles to the Cantt Icon Blogs page."
       action={(
         <div className="admin-head-actions">

@@ -85,6 +85,7 @@ export default function BlogsScreen() {
   return (
     <AdminShell
       title="Blogs & Insights"
+      breadcrumbs={[{ label: "Blogs & Insights" }]}
       lede="Upload, edit, and publish articles shown on the Cantt Icon Blogs page."
       action={(
         <Link className="admin-add" href="/admin/blogs/new">

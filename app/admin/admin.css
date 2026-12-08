@@ -1066,6 +1066,69 @@
     font-size: 14px;
 }
 
+.admin-breadcrumbs {
+    margin: 0 0 10px;
+}
+
+.admin-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.admin-breadcrumbs a,
+.admin-breadcrumbs button {
+    padding: 2px 4px;
+    margin: 0 -4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #8a7a66;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-breadcrumbs a:hover,
+.admin-breadcrumbs button:hover {
+    color: #a4713d;
+    background: rgba(195, 154, 102, 0.12);
+}
+
+.admin-breadcrumbs a:focus-visible,
+.admin-breadcrumbs button:focus-visible {
+    outline: 2px solid #c39a66;
+    outline-offset: 1px;
+}
+
+.admin-breadcrumbs [aria-current="page"] {
+    max-width: 260px;
+    overflow: hidden;
+    color: #1b2a41;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-breadcrumb-sep {
+    flex: none;
+    margin: 0 4px;
+    color: #c2b6a6;
+}
+
 .admin-head-actions {
     display: flex;
     align-items: center;
@@ -2882,7 +2945,74 @@
         font-size: 24px;
     }
 
-    .admin-head-actions {
+    .admin-breadcrumbs [aria-current="page"] {
+        max-width: 180px;
+    }
+
+    .admin-breadcrumbs {
+    margin: 0 0 10px;
+}
+
+.admin-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.admin-breadcrumbs a,
+.admin-breadcrumbs button {
+    padding: 2px 4px;
+    margin: 0 -4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #8a7a66;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-breadcrumbs a:hover,
+.admin-breadcrumbs button:hover {
+    color: #a4713d;
+    background: rgba(195, 154, 102, 0.12);
+}
+
+.admin-breadcrumbs a:focus-visible,
+.admin-breadcrumbs button:focus-visible {
+    outline: 2px solid #c39a66;
+    outline-offset: 1px;
+}
+
+.admin-breadcrumbs [aria-current="page"] {
+    max-width: 260px;
+    overflow: hidden;
+    color: #1b2a41;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-breadcrumb-sep {
+    flex: none;
+    margin: 0 4px;
+    color: #c2b6a6;
+}
+
+.admin-head-actions {
         width: 100%;
         flex-wrap: wrap;
     }

@@ -300,6 +300,7 @@ export default function EnquiriesScreen() {
   return (
     <AdminShell
       title={title}
+      breadcrumbs={status ? [{ label: `${status} Enquiries` }] : []}
       lede="Real-time overview of website visitors, lead conversion, and commercial enquiries."
       action={(
         <div className="admin-head-actions">

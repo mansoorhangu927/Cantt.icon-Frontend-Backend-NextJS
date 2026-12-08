@@ -85,6 +85,7 @@ export default function ProfileScreen() {
   return (
     <AdminShell
       title="Profile & Security"
+      breadcrumbs={[{ label: "Account" }, { label: "Profile & Security" }]}
       lede="Manage your administrator profile details and account password."
     >
       <div className="admin-profile-grid">

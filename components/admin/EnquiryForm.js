@@ -44,6 +44,7 @@ export default function EnquiryForm() {
   return (
     <AdminShell
       title="Add Enquiry"
+      breadcrumbs={[{ label: "Add Enquiry" }]}
       lede="Record a walk-in, phone or WhatsApp enquiry so it appears alongside website requests."
       action={<Link className="admin-back" href="/admin/enquiries"><img src="/assets/admin-back.svg" alt="" width="16" height="16" /> Back to Enquiries</Link>}
     >

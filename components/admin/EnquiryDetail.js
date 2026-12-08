@@ -88,6 +88,13 @@ export default function EnquiryDetail({ id }) {
   return (
     <AdminShell
       title={editing ? "Edit Enquiry" : "Enquiry Details"}
+      breadcrumbs={[
+        ...(row?.status ? [{ label: `${row.status} Enquiries`, href: `/admin/enquiries?status=${encodeURIComponent(row.status)}` }] : []),
+        editing
+          ? { label: row?.name || "Enquiry", onClick: () => setEditing(false) }
+          : { label: row?.name || "Enquiry Details" },
+        ...(editing ? [{ label: "Edit" }] : []),
+      ]}
       lede={editing ? "Update visitor contact info, schedule, or status." : "Review visitor request details, update status, or follow up directly."}
       action={editing ? (
         <div className="admin-head-actions">

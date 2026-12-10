@@ -36,7 +36,7 @@ export default function HomePage() {
         <SiteNav />
         <div className="hero-copy">
           <p className="kicker">
-            Under Construction <img src="/assets/dot.svg" alt="" width="10" height="10" /> Peshawar Cantt.
+            Project Under Construction <img src="/assets/dot.svg" alt="" width="10" height="10" /> Peshawar Cantt.
           </p>
           <h1>
             An Address That
@@ -140,24 +140,6 @@ export default function HomePage() {
             <div className="space-grid">
               <article className="space-card">
                 <div className="space-photo">
-                  <img className="cover" src="/assets/pricing/ground.jpg" alt="Cantt Icon high-speed lifts" />
-                  <span className="pill">Lower ground to 2nd Floor</span>
-                </div>
-                <div className="space-body">
-                  <div>
-                    <h3>Corporate Offices</h3>
-                    <p className="intro">Spaces thoughtfully planned to meet diverse business and professional requirements</p>
-                  </div>
-                  <ul className="checks">
-                    <li><img src="/assets/check-a.svg" alt="" width="15" height="15" />Refined office spaces with sound-reducing partitions for greater privacy and focus</li>
-                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />High-speed capsule elevators and private access for corporate offices</li>
-                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />Flexible floor plans to accommodate single or multiple office suites</li>
-                  </ul>
-                  <button className="btn" type="button" onClick={() => requestAvailability("office")}>Request Availability</button>
-                </div>
-              </article>
-              <article className="space-card">
-                <div className="space-photo">
                   <img className="cover" src="/assets/pricing/lower-ground.jpg" alt="Cantt Icon grand reception" />
                   <span className="pill">3rd Floor &amp; Above</span>
                 </div>
@@ -174,6 +156,25 @@ export default function HomePage() {
                   <button className="btn" type="button" onClick={() => requestAvailability("shop")}>Request Availability</button>
                 </div>
               </article>
+              <article className="space-card">
+                <div className="space-photo">
+                  <img className="cover" src="/assets/pricing/ground.jpg" alt="Cantt Icon high-speed lifts" />
+                  <span className="pill">Lower ground to 2nd Floor</span>
+                </div>
+                <div className="space-body">
+                  <div>
+                    <h3>Corporate Offices</h3>
+                    <p className="intro">Spaces thoughtfully planned to meet diverse business and professional requirements</p>
+                  </div>
+                  <ul className="checks">
+                    <li><img src="/assets/check-a.svg" alt="" width="15" height="15" />Refined office spaces with sound-reducing partitions for greater privacy and focus</li>
+                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />High-speed capsule elevators and private access for corporate offices</li>
+                    <li><img src="/assets/check-b.svg" alt="" width="15" height="15" />Flexible floor plans to accommodate single or multiple office suites</li>
+                  </ul>
+                  <button className="btn" type="button" onClick={() => requestAvailability("office")}>Request Availability</button>
+                </div>
+              </article>
+
             </div>
           </div>
         </section>
@@ -285,7 +286,7 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-        </section> 
+        </section>
 
         <section className="section" id="visit">
           <div className="wrap">

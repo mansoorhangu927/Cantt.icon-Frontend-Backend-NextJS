@@ -27,22 +27,22 @@ export const factStats = [
 
 export const spaces = [
   {
-    interest: "office",
-    image: "/assets/floor-offices.jpg",
-    imageClass: "cover is-office",
-    alt: "High-speed lifts at Cantt Icon",
-    pill: "Lower ground to 2nd Floor",
-    title: "Corporate Offices",
-    body: "Spaces thoughtfully planned to meet diverse business and professional requirements",
-  },
-  {
     interest: "shop",
     image: "/assets/floor-shops.jpg",
     imageClass: "cover",
     alt: "Cantt Icon grand reception",
-    pill: "3rd Floor & Above",
+    pill: "Lower ground to 2nd Floor",
     title: "Commercial Shops",
     body: "Retail spaces designed to support a wide range of commercial activities and business ventures",
+  },
+  {
+    interest: "office",
+    image: "/assets/floor-offices.jpg",
+    imageClass: "cover is-office",
+    alt: "High-speed lifts at Cantt Icon",
+    pill: "3rd Floor & Above",
+    title: "Corporate Offices",
+    body: "Spaces thoughtfully planned to meet diverse business and professional requirements",
   },
 ];
 

@@ -6,9 +6,9 @@ import SectionHead from "@/components/ui/SectionHead";
 import CtaBand from "@/components/ui/CtaBand";
 
 const heroStats = [
-  { label: "Founded", text: "1991 Flagship" },
-  { label: "Credibility", text: "100% on time" },
-  { label: "Location", text: "The Mall Road" },
+  { icon: "/assets/about-founded.svg", iconWidth: 31, iconHeight: 33, label: "Founded", text: "1991 Flagship", wrapIcon: true },
+  { icon: "/assets/about-time.svg", iconWidth: 33, iconHeight: 39, label: "Credibility", text: "100% on time", wrapIcon: true },
+  { icon: "/assets/icon-location.svg", iconWidth: 30, iconHeight: 37, label: "Location", text: "Peshawar Cantt", wrapIcon: true },
 ];
 
 const strengths = [
@@ -31,11 +31,12 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        plain
         eyebrow="About the Developer"
-        title={<>Developed by<br /><span>Abbasin</span> Enterprises</>}
+        title={<>Developed by<br /><span>Abbasin</span> Builders<br />&amp; Developers</>}
         stats={<StatList items={heroStats} />}
       >
-        <p className="lede">More than three decades of trust, quality, and long-term value creation, now shaping Cantt Icon – Corporate Square in Peshawar Cantt.</p>
+        <p className="lede">More than three decades of experience, built on trust, quality, and a commitment to lasting value, now reflected in Cantt Icon Corporate Square</p>
       </PageHero>
       <main>
         <section className="section">
@@ -105,16 +106,18 @@ export default function AboutPage() {
               eyebrow="Our Direction"
               eyebrowClass="gold"
               title="Vision & Mission"
-              lede="The foundational compass guiding Abbasin Enterprises' enduring commercial and corporate stewardship."
+              lede="The principles that guide our growth, shape our developments, and define our commitment to the future"
             />
             <div className="card-grid">
               <article className="dark-card">
+                <div className="icon-tile"><img src="/assets/icon-01.svg" alt="" width="37" height="32" /></div>
                 <p className="kicker">Core Purpose</p>
                 <h3 className="mission-title">Our Vision</h3>
                 <p>To be a trusted, diversified business group that builds lasting value across industries in Khyber Pakhtunkhwa and beyond.</p>
                 <p className="watermark">01</p>
               </article>
               <article className="dark-card">
+                <div className="icon-tile"><img src="/assets/icon-06.svg" alt="" width="30" height="30" /></div>
                 <p className="kicker">Active Commitment</p>
                 <h3 className="mission-title">Our Mission</h3>
                 <p>To lead, innovate, and serve with distinction delivering quality and trust in every sector we operate in.</p>
@@ -125,10 +128,13 @@ export default function AboutPage() {
         </section>
         <section className="section">
           <div className="wrap message">
+            <img className="message-quote-mark" src="/assets/quote-mark.svg" alt="" width="150" height="112" />
             <h2>A Message from Our Chief Executive</h2>
-            <p className="quote">“Trust, once earned, must be honoured every day.”</p>
-            <p className="lede">For more than three decades, Abbasin Enterprises has grown through a commitment to genuine quality and service. As we build for the years ahead, we do so with ambition and humility strengthening our teams, expanding our portfolio, and contributing to the communities that have grown alongside us.</p>
-            <p className="lede">— Mr. Arif Hameed Afridi<br />CEO Abbasin Enterprises<br />Office of the Group CEO, Peshawar</p>
+            <div className="quote-box">
+              <p className="quote">“Trust, once earned, must be honoured every day.”</p>
+            </div>
+            <p className="lede">For more than three decades, Abbasin Builders &amp; Developers has grown through a commitment to genuine quality and service.</p>
+            <p className="lede">As we build for the years ahead, we do so with ambition and humility strengthening our teams, expanding our portfolio, and contributing to the communities that have grown alongside us.</p>
           </div>
         </section>
         <section className="section" id="visit">

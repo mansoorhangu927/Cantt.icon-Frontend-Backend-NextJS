@@ -141,7 +141,7 @@ export default function HomePage() {
               <article className="space-card">
                 <div className="space-photo">
                   <img className="cover" src="/assets/pricing/lower-ground.jpg" alt="Cantt Icon grand reception" />
-                  <span className="pill">3rd Floor &amp; Above</span>
+                  <span className="pill">Lower ground to 2nd Floor</span>
                 </div>
                 <div className="space-body">
                   <div>
@@ -159,7 +159,7 @@ export default function HomePage() {
               <article className="space-card">
                 <div className="space-photo">
                   <img className="cover" src="/assets/pricing/ground.jpg" alt="Cantt Icon high-speed lifts" />
-                  <span className="pill">Lower ground to 2nd Floor</span>
+                  <span className="pill">3rd Floor &amp; Above</span>
                 </div>
                 <div className="space-body">
                   <div>

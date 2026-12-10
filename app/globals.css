@@ -2563,7 +2563,7 @@ textarea:focus,
 .legacy-mark {
     border: 1px solid var(--border-light);
     border-radius: 16px;
-    background: #fff;
+    background: var(--bg);
     display: grid;
     place-items: center;
     padding: 48px 36px;
@@ -2707,17 +2707,37 @@ textarea:focus,
 }
 
 .message {
+    position: relative;
+    overflow: hidden;
     border: 4px solid var(--border-light, #e2dcd1);
     border-radius: 46px;
     padding: 60px;
 }
 
+.message-quote-mark {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    pointer-events: none;
+}
+
+.quote-box {
+    border: 1px solid var(--border-light, #e2dcd1);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
 .quote {
-    margin: 16px 0 24px;
+    margin: 0;
     color: var(--gold);
     font-size: 22px;
     font-weight: 700;
     font-style: italic;
+}
+
+.message .lede + .lede {
+    margin-top: 12px;
 }
 
 .light-page {
@@ -3278,9 +3298,15 @@ textarea:focus,
         border-radius: 24px;
     }
 
+    .message-quote-mark {
+        width: 96px;
+        height: auto;
+    }
+
     .message h2 {
         font-size: 28px;
         line-height: 1.25;
+        padding-right: 72px;
     }
 
     .quote {
